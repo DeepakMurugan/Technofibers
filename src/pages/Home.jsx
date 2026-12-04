@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal, { CountUp } from '../components/Reveal.jsx'
 import Anatomy from '../components/Anatomy.jsx'
@@ -7,8 +8,47 @@ import { PRODUCTS, MODELS, CONTACT } from '../data/site.js'
 import filter from '../assets/filter.webp'
 import ring from '../assets/ring.webp'
 import range from '../assets/range.webp'
+import pyramid from '../assets/pyramid.jpeg'
 import zCover from '../assets/zoom-cover.webp'
 import zManuel from '../assets/zoom-manuel.webp'
+
+const HERO_SLIDES = [
+  {
+    eyebrow: 'FRP manufacturer',
+    title: 'Leading FRP Manufacturer in India | Swimming Pool Sand Filter Tank',
+    description: 'Swimming pool filtration tanks, skylight domes and pyramids, louvers, and FRP repair and renovation work.',
+    image: filter,
+    alt: 'Technofibers FRP laminated sand filter',
+  },
+  {
+    eyebrow: 'Pool filtration range',
+    title: 'FRP Sand Filter Tanks for Every Pool',
+    description: 'Explore durable, hand-laminated pool filtration tanks across seven models, from F-500 to FH-950.',
+    image: range,
+    alt: 'Technofibers swimming pool filter tank range',
+  },
+  {
+    eyebrow: 'Skylight pyramids',
+    title: 'Bring Natural Light into Your Space',
+    description: 'Discover FRP skylight domes and pyramid designs for bright, open interiors.',
+    image: pyramid,
+    alt: 'Skylight pyramid on a modern building',
+  },
+  {
+    eyebrow: 'Custom FRP solutions',
+    title: 'Skylight Pyramids Designed for Your Project',
+    description: 'A distinctive pyramid skylight can add natural light and architectural character to your building.',
+    image: pyramid,
+    alt: 'Architectural skylight pyramid',
+  },
+  {
+    eyebrow: 'FRP expertise',
+    title: 'More Than Pool Filtration',
+    description: 'From skylight pyramids and louvers to FRP repair and renovation, find a solution for your project.',
+    image: pyramid,
+    alt: 'FRP pyramid skylight installation',
+  },
+]
 
 const MATERIALS = [
   ['FRP, fibreglass', 'Main filter vessel', 'Strength, chemical and corrosion resistance'],
@@ -20,28 +60,62 @@ const MATERIALS = [
 ]
 
 export default function Home() {
+  const [activeSlide, setActiveSlide] = useState(0)
+  const slide = HERO_SLIDES[activeSlide]
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % HERO_SLIDES.length)
+    }, 5000)
+
+    return () => window.clearInterval(timer)
+  }, [])
+
   return (
     <>
       {/* HERO */}
       <section className="hero">
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <span className="eyebrow">FRP manufacturer</span>
-            <h1>Hand-laminated fibreglass products, built to last.</h1>
-            <p>Swimming pool filtration tanks, skylight domes and pyramids, louvers, and FRP repair and renovation work.</p>
+            <div className="hero-copy-content" key={activeSlide}>
+              <span className="eyebrow">{slide.eyebrow}</span>
+              <h1>{slide.title}</h1>
+              <p>{slide.description}</p>
+            </div>
             <div className="hero-btns">
               <Link className="btn btn-primary btn-lg" to="/request-a-quote">Request a Quote <Arrow /></Link>
               <a className="btn btn-ghost btn-lg" href="#products">Explore products</a>
             </div>
-            <span className="since">Since {CONTACT.since}</span>
+            <div className="hero-pagination" aria-label="Choose a hero slide">
+              {HERO_SLIDES.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.title}
+                  aria-label={`Show slide ${index + 1}: ${item.eyebrow}`}
+                  aria-pressed={activeSlide === index}
+                  className={activeSlide === index ? 'active' : ''}
+                  onClick={() => setActiveSlide(index)}
+                ><span aria-hidden="true" /></button>
+              ))}
+            </div>
           </div>
 
           <div className="hero-art" aria-hidden="false">
             <img className="ring" src={ring} alt="" />
-            <img className="tank" src={filter} alt="Technofibers FRP laminated sand filter" fetchPriority="high" />
-            <span className="chip c1"><i />Pressure gauge</span>
-            <span className="chip c2"><i />Multiport valve</span>
-            <span className="chip c3"><i />Side Manuel</span>
+            <img
+              key={activeSlide}
+              className="tank hero-product"
+              src={slide.image}
+              alt={slide.alt}
+              fetchPriority={activeSlide === 0 ? 'high' : undefined}
+            />
+            {activeSlide === 0 && (
+              <>
+                <span className="chip c1"><i />Pressure gauge</span>
+                <span className="chip c2"><i />Multiport valve</span>
+                <span className="chip c3"><i />Side Manuel</span>
+              </>
+            )}
           </div>
         </div>
         <div className="waves" aria-hidden="true">
@@ -51,10 +125,36 @@ export default function Home() {
 
       {/* STATS */}
       <section className="stats wrap">
-        <Reveal className="stat card"><b>FRP</b><span>Hand-laminated fibreglass vessel</span></Reveal>
-        <Reveal className="stat card" delay={80}><b><CountUp to={2.5} decimals={1} /></b><span>bar maximum operating pressure</span></Reveal>
-        <Reveal className="stat card" delay={160}><b><CountUp to={3.75} decimals={2} /></b><span>bar factory test pressure</span></Reveal>
-        <Reveal className="stat card" delay={240}><b><CountUp to={7} /></b><span>models, from F-500 to FH-950</span></Reveal>
+        <Reveal className="stat card"><b>25+ </b><span>Experience </span></Reveal>
+                <Reveal className="stat card"><b>200+ </b><span>Projects  </span></Reveal>
+        <Reveal className="stat card"><b>50+ </b><span>  products Manufactured </span></Reveal>
+        <Reveal className="stat card"><b>25+ </b><span>custom FRP solution </span></Reveal>
+
+        
+        
+              </section>
+
+
+      {/* ABOUT */}
+      <section className="sec home-about">
+        <div className="wrap">
+          <Reveal className="home-about-heading">
+            <span className="home-about-label">About us</span>
+            <span className="home-about-rule" aria-hidden="true" />
+          </Reveal>
+          <div className="home-about-layout">
+            <Reveal className="home-about-media">
+              <img src={range} alt="Technofibers swimming pool filter tanks in a range of sizes" loading="lazy" />
+            </Reveal>
+            <Reveal className="home-about-copy" delay={120}>
+              <h2>Engineered for Durability. Manufactured for the World.</h2>
+              <p>The growing demand for lightweight, corrosion-resistant and durable products has made Fibreglass Reinforced Plastic (FRP) a preferred choice across various industries.</p>
+              <p>TechnoFibers is an FRP manufacturer and exporter based in Auroville, India, specialising in hand-laminated fibreglass swimming pool filtration tanks, FRP skylight domes, pyramids and customised fibreglass products.</p>
+              <p>Combining skilled craftsmanship, manufacturing expertise and quality materials, we deliver reliable FRP solutions to customers globally. Our commitment to precision, durability and consistent quality drives every product we manufacture.</p>
+              <Link className="btn btn-primary home-about-link" to="/about">Know More About Us <Arrow /></Link>
+            </Reveal>
+          </div>
+        </div>
       </section>
 
       {/* PRODUCTS */}
@@ -63,7 +163,7 @@ export default function Home() {
           <Reveal className="sec-head">
             <span className="eyebrow">Products</span>
             <h2>What we make</h2>
-            <p>Strong, corrosion-resistant FRP products for pools, buildings and industry.</p>
+            <p>Hand-Laminated fibreglass Filtration tank for Swimming Pool - Produce Globally</p>
           </Reveal>
           <div className="pgrid">
             {PRODUCTS.map((p, k) => (
