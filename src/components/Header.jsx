@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { NAV, CONTACT } from '../data/site.js'
 import { PhoneIcon, Chevron } from './Icons.jsx'
-import logo from '../assets/logo.png'
+import logo from '../assets/technofibers-mark.png'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -27,7 +27,7 @@ export default function Header() {
       <div className="wrap hdr-in">
         <Link to="/" className="brand" aria-label="Technofibers home">
           <img src={logo} alt="" width="34" height="42" />
-          <span>technofibers</span>
+          <span className="brand-word">technofibers</span>
         </Link>
 
         <nav className={`nav ${open ? 'open' : ''}`} aria-label="Main">

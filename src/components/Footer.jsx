@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { PRODUCTS, CONTACT } from '../data/site.js'
-import logo from '../assets/logo.png'
+import logo from '../assets/technofibers-mark.png'
 
 export default function Footer() {
   return (
@@ -31,7 +31,7 @@ export default function Footer() {
           </ul>
         </div>
         <div className="ftr-brand">
-          <div className="brand light"><img src={logo} alt="" width="34" height="42" /><span>technofibers</span></div>
+          <div className="brand light"><img src={logo} alt="" width="34" height="42" /><span className="brand-word">technofibers</span></div>
           <p>Hand-laminated FRP products since {CONTACT.since}.</p>
           <p><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><br /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
         </div>
