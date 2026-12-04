@@ -6,6 +6,17 @@ export default function Footer() {
   return (
     <footer className="ftr">
       <div className="wrap ftr-grid">
+        <div className="ftr-brand">
+          <Link to="/" className="brand light" aria-label="Technofibers home">
+            <img src={logo} alt="" width="34" height="42" />
+            <span className="brand-word">technofibers</span>
+          </Link>
+          <p>Hand-laminated FRP products since {CONTACT.since}.</p>
+          <div className="ftr-contact">
+            <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+          </div>
+        </div>
         <div>
           <h4>All Products</h4>
           <ul>
@@ -29,11 +40,6 @@ export default function Footer() {
             <li><Link to="/international/italy">Italy</Link></li>
             <li><Link to="/international">All regions</Link></li>
           </ul>
-        </div>
-        <div className="ftr-brand">
-          <div className="brand light"><img src={logo} alt="" width="34" height="42" /><span className="brand-word">technofibers</span></div>
-          <p>Hand-laminated FRP products since {CONTACT.since}.</p>
-          <p><a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a><br /><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
         </div>
       </div>
       <div className="wrap ftr-bar">
