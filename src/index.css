@@ -99,8 +99,8 @@ button{font:inherit;cursor:pointer}
 .hero-copy h1{margin-bottom:1.1rem}
 .hero-copy p{font-size:1.12rem;max-width:34em}
 .hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin:1.6rem 0 1.4rem}
-.hero-copy-content{animation:heroReveal .45s cubic-bezier(.2,.7,.2,1) both}
-@keyframes heroReveal{from{opacity:0;transform:translateY(16px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.hero-title-line{display:block;margin-top:.25rem;color:var(--blue2);font-size:clamp(1.25rem,2.4vw,1.8rem);line-height:1.2;letter-spacing:-.01em;animation:heroTextReveal .5s ease both}
+@keyframes heroTextReveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hero-pagination{display:flex;align-items:center;gap:4px}
 .hero-pagination button{width:32px;height:32px;padding:0;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;transition:transform .2s}
 .hero-pagination button span{width:8px;height:8px;border-radius:999px;background:var(--blue);transition:width .2s,background .2s}
@@ -109,12 +109,14 @@ button{font:inherit;cursor:pointer}
 .since{display:inline-block;background:var(--blue);color:#fff;font-weight:700;font-size:.85rem;padding:.4rem 1rem;border-radius:6px}
 .hero-art{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;margin-inline:auto}
 .hero-art .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 60s linear infinite}
-.hero-art .tank{position:absolute;left:50%;top:50%;width:60%;height:68%;transform:translate(-50%,-50%);filter:drop-shadow(0 30px 30px rgba(11,42,91,.28));animation:float 5s ease-in-out infinite}
-.hero-art .hero-product{max-width:72%;object-fit:contain;animation:heroImageReveal .65s cubic-bezier(.2,.7,.2,1) both,float 5s ease-in-out infinite}
-@keyframes heroImageReveal{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
-@keyframes float{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-51.5%)}}
+.hero-product-mask{position:absolute;inset:5%;z-index:1;overflow:hidden;border-radius:50%}
+.hero-product{position:absolute;left:50%;top:50%;width:64%;height:76%;max-width:76%;object-fit:contain;background:transparent;filter:none;box-shadow:none;transform:translate(-50%,-50%)}
+.hero-product-enter{z-index:2;animation:heroSlideIn .7s cubic-bezier(.2,.7,.2,1) both}
+.hero-product-exit{z-index:1;animation:heroSlideOut .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroSlideIn{from{opacity:0;transform:translate(55%,-50%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@keyframes heroSlideOut{from{opacity:1;transform:translate(-50%,-50%)}to{opacity:0;transform:translate(-155%,-50%)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.chip{position:absolute;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite}
+.chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;box-shadow:var(--shadow);animation:bob 4s ease-in-out infinite}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(22,115,230,.6);animation:pulse 2s infinite}
 .c1{right:6%;top:10%}.c2{left:0;top:30%;animation-delay:-1.3s}.c3{right:2%;bottom:26%;animation-delay:-2.4s}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -411,5 +413,5 @@ textarea{resize:vertical}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
-  .hero-copy-content{opacity:1;transform:none;clip-path:none}
+  .hero-title-line{opacity:1;transform:none}
 }

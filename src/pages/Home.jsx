@@ -7,44 +7,34 @@ import { ProductIcon, Arrow, PhoneIcon } from '../components/Icons.jsx'
 import { PRODUCTS, MODELS, CONTACT } from '../data/site.js'
 import filter from '../assets/filter.webp'
 import ring from '../assets/ring.webp'
-import range from '../assets/range.webp'
-import pyramid from '../assets/pyramid.jpeg'
+import range from '../assets/d1.jpeg'
+import pyramid from '../assets/d2.jpeg'
 import zCover from '../assets/zoom-cover.webp'
 import zManuel from '../assets/zoom-manuel.webp'
 
 const HERO_SLIDES = [
   {
-    eyebrow: 'FRP manufacturer',
-    title: 'Leading FRP Manufacturer in India | Swimming Pool Sand Filter Tank',
-    description: 'Swimming pool filtration tanks, skylight domes and pyramids, louvers, and FRP repair and renovation work.',
+    title: 'Swimming Pool Sand Filter Tanks',
     image: filter,
     alt: 'Technofibers FRP laminated sand filter',
   },
   {
-    eyebrow: 'Pool filtration range',
-    title: 'FRP Sand Filter Tanks for Every Pool',
-    description: 'Explore durable, hand-laminated pool filtration tanks across seven models, from F-500 to FH-950.',
+    title: 'FRP Filter Range',
     image: range,
     alt: 'Technofibers swimming pool filter tank range',
   },
   {
-    eyebrow: 'Skylight pyramids',
-    title: 'Bring Natural Light into Your Space',
-    description: 'Discover FRP skylight domes and pyramid designs for bright, open interiors.',
+    title: 'FRP Skylight Pyramids',
     image: pyramid,
     alt: 'Skylight pyramid on a modern building',
   },
   {
-    eyebrow: 'Custom FRP solutions',
-    title: 'Skylight Pyramids Designed for Your Project',
-    description: 'A distinctive pyramid skylight can add natural light and architectural character to your building.',
+    title: 'Custom Fibreglass Products',
     image: pyramid,
     alt: 'Architectural skylight pyramid',
   },
   {
-    eyebrow: 'FRP expertise',
-    title: 'More Than Pool Filtration',
-    description: 'From skylight pyramids and louvers to FRP repair and renovation, find a solution for your project.',
+    title: 'FRP Repair & Renovation',
     image: pyramid,
     alt: 'FRP pyramid skylight installation',
   },
@@ -61,15 +51,23 @@ const MATERIALS = [
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
+  const [previousSlide, setPreviousSlide] = useState(null)
   const slide = HERO_SLIDES[activeSlide]
 
+  const changeSlide = (nextSlide) => {
+    if (nextSlide === activeSlide) return
+    setPreviousSlide(activeSlide)
+    setActiveSlide(nextSlide)
+  }
+
   useEffect(() => {
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
+      setPreviousSlide(activeSlide)
       setActiveSlide((current) => (current + 1) % HERO_SLIDES.length)
     }, 5000)
 
-    return () => window.clearInterval(timer)
-  }, [])
+    return () => window.clearTimeout(timer)
+  }, [activeSlide])
 
   return (
     <>
@@ -77,11 +75,12 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <div className="hero-copy-content" key={activeSlide}>
-              <span className="eyebrow">{slide.eyebrow}</span>
-              <h1>{slide.title}</h1>
-              <p>{slide.description}</p>
-            </div>
+            <span className="eyebrow">FRP Manufacturer</span>
+            <h1>
+              <span>Leading FRP Manufacturer in India</span>
+              <span className="hero-title-line" key={activeSlide}>{slide.title}</span>
+            </h1>
+            <p>Swimming pool filtration tanks, skylight domes and pyramids, louvers, and FRP repair and renovation work.</p>
             <div className="hero-btns">
               <Link className="btn btn-primary btn-lg" to="/request-a-quote">Request a Quote <Arrow /></Link>
               <a className="btn btn-ghost btn-lg" href="#products">Explore products</a>
@@ -91,10 +90,10 @@ export default function Home() {
                 <button
                   type="button"
                   key={item.title}
-                  aria-label={`Show slide ${index + 1}: ${item.eyebrow}`}
+                  aria-label={`Show slide ${index + 1}: ${item.title}`}
                   aria-pressed={activeSlide === index}
                   className={activeSlide === index ? 'active' : ''}
-                  onClick={() => setActiveSlide(index)}
+                  onClick={() => changeSlide(index)}
                 ><span aria-hidden="true" /></button>
               ))}
             </div>
@@ -102,14 +101,26 @@ export default function Home() {
 
           <div className="hero-art" aria-hidden="false">
             <img className="ring" src={ring} alt="" />
-            <img
-              key={activeSlide}
-              className="tank hero-product"
-              src={slide.image}
-              alt={slide.alt}
-              fetchPriority={activeSlide === 0 ? 'high' : undefined}
-            />
-            {activeSlide === 0 && (
+            <div className="hero-product-mask">
+              {previousSlide !== null && (
+                <img
+                  key={`out-${previousSlide}`}
+                  className="hero-product hero-product-exit"
+                  src={HERO_SLIDES[previousSlide].image}
+                  alt=""
+                  aria-hidden="true"
+                />
+              )}
+              <img
+                key={`in-${activeSlide}`}
+                className={`hero-product ${previousSlide !== null ? 'hero-product-enter' : ''}`}
+                src={slide.image}
+                alt={slide.alt}
+                fetchPriority={activeSlide === 0 ? 'high' : undefined}
+                onAnimationEnd={previousSlide !== null ? () => setPreviousSlide(null) : undefined}
+              />
+            </div>
+            {activeSlide < 2 && (
               <>
                 <span className="chip c1"><i />Pressure gauge</span>
                 <span className="chip c2"><i />Multiport valve</span>
