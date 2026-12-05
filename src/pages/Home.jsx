@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import Reveal, { CountUp } from '../components/Reveal.jsx'
 import Anatomy from '../components/Anatomy.jsx'
 import Flow from '../components/Flow.jsx'
+import ProductShowcase from '../components/ProductShowcase.jsx'
 import { ProductIcon, Arrow, PhoneIcon } from '../components/Icons.jsx'
 import { PRODUCTS, MODELS, CONTACT } from '../data/site.js'
 import filter from '../assets/filter.webp'
@@ -167,6 +168,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <ProductShowcase />
 
       {/* PRODUCTS */}
       <section className="sec" id="products">

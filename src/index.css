@@ -162,6 +162,37 @@ button{font:inherit;cursor:pointer}
 .home-about-copy p{max-width:62ch;font-size:1.02rem;line-height:1.75}
 .home-about-link{margin-top:.35rem;text-transform:capitalize}
 
+/* animated architectural showcase */
+.tf-hero{width:100%;overflow:hidden;background:var(--tint);color:var(--navy);container-type:inline-size}
+.tf-stage{position:relative;width:100%;max-width:1200px;margin:0 auto;aspect-ratio:16/9}
+.tf-logo{position:absolute;top:3.1%;left:4.17%;display:flex;align-items:center;gap:.65cqw;font-family:Georgia,serif;font-size:2.3cqw;font-weight:700;letter-spacing:-.01em;line-height:1}
+.tf-logo img{width:3.3cqw;height:3.3cqw;object-fit:contain}
+.tf-copies{display:contents}
+.tf-copy{position:absolute;top:31.2%;margin:0;opacity:0;will-change:opacity}
+.tf-copy--a{left:53.3%}
+.tf-copy--b,.tf-copy--c{left:5%}
+.tf-label{display:block;margin:0 0 1.1cqw;font-size:1.45cqw;font-weight:500;letter-spacing:.17em;text-transform:uppercase}
+.tf-title{margin:0;color:inherit;font-size:3.75cqw;font-weight:700;line-height:1.1;letter-spacing:-.005em}
+.tf-visual{position:absolute;top:20.4%;left:var(--tf-x,1.04%);width:47.9%;aspect-ratio:460/400}
+.tf-visual svg{display:block;width:100%;height:100%;overflow:visible}
+.tf-progress{position:absolute;right:4.17%;bottom:3.7%;left:4.17%;height:.32cqw;min-height:2px;overflow:hidden;border-radius:2px;background:var(--line)}
+.tf-progress i{display:block;width:0;height:100%;background:var(--blue)}
+@container (max-width:719px){
+  .tf-stage{display:flex;min-height:560px;flex-direction:column;gap:18px;aspect-ratio:auto;padding:20px 20px 24px}
+  .tf-logo,.tf-progress{position:static}
+  .tf-logo{gap:8px;font-size:20px}
+  .tf-logo img{width:24px;height:24px}
+  .tf-copies{position:relative;display:block;height:112px;flex:none}
+  .tf-copy{top:0;left:0!important}
+  .tf-label{margin-bottom:8px;font-size:11px}
+  .tf-title{font-size:clamp(26px,8vw,34px)}
+  .tf-visual{position:relative;top:auto;left:auto!important;width:min(100%,420px);flex:none;margin:0 auto}
+  .tf-progress{height:3px;margin-top:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  .tf-copy,.tf-visual *{transition:none}
+}
+
 /* sections */
 .sec{padding:clamp(48px,7vw,88px) 0}
 .sec-tint{background:linear-gradient(180deg,#F1F7FE,#EAF3FC)}
