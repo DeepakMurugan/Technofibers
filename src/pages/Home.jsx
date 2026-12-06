@@ -13,6 +13,8 @@ import ring from '../assets/ring.webp'
 import range from '../assets/d1.jpeg'
 import pyramid from '../assets/d2.jpeg'
 import ab from '../assets/ab.jpeg'
+import lov from '../assets/lo.jpeg'
+
 
 import filterRange from '../assets/range.webp'
 import zCover from '../assets/zoom-cover.webp'
@@ -25,25 +27,21 @@ const HERO_SLIDES = [
     alt: 'Technofibers FRP laminated sand filter',
   },
   {
-    title: 'FRP Filter Range',
+    title: 'FRP Skylight Pyramid',
     image: range,
     alt: 'Technofibers swimming pool filter tank range',
   },
   {
-    title: 'FRP Skylight Pyramids',
+    title: 'FRP Skylight Dome',
     image: pyramid,
-    alt: 'Skylight pyramid on a modern building',
+    alt: 'Skylight dome on a modern building',
   },
   {
-    title: 'Custom Fibreglass Products',
-    image: pyramid,
-    alt: 'Architectural skylight pyramid',
+    title: 'FRP Louvers',
+    image: lov,
+    alt: 'Architectural skylight louvers',
   },
-  {
-    title: 'FRP Repair & Renovation',
-    image: pyramid,
-    alt: 'FRP pyramid skylight installation',
-  },
+  
 ]
 
 const MATERIALS = [
