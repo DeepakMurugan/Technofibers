@@ -72,7 +72,11 @@ export default function About() {
             {PRODUCTS.map((p, k) => (
               <Reveal key={p.slug} delay={k * 70}>
                 <Link className="card prow" to={`/products/${p.slug}`}>
-                  <span className="pi"><ProductIcon name={p.icon} /></span>
+                  <span className="pi">
+                    {p.image
+                      ? <img src={p.image} alt="" loading="lazy" />
+                      : <ProductIcon name={p.icon} />}
+                  </span>
                   <span><strong>{p.name}</strong><small>{p.short}</small></span>
                   <Arrow />
                 </Link>

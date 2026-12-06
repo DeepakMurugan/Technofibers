@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import Reveal, { CountUp } from '../components/Reveal.jsx'
 import Anatomy from '../components/Anatomy.jsx'
 import Flow from '../components/Flow.jsx'
+import ClientLogos from '../components/ClientLogos.jsx'
+import Services from '../components/Services.jsx'
 import ProductShowcase from '../components/ProductShowcase.jsx'
 import { ProductIcon, Arrow, PhoneIcon } from '../components/Icons.jsx'
 import { PRODUCTS, MODELS, CONTACT } from '../data/site.js'
@@ -10,6 +12,9 @@ import filter from '../assets/filter.webp'
 import ring from '../assets/ring.webp'
 import range from '../assets/d1.jpeg'
 import pyramid from '../assets/d2.jpeg'
+import ab from '../assets/ab.jpeg'
+
+import filterRange from '../assets/range.webp'
 import zCover from '../assets/zoom-cover.webp'
 import zManuel from '../assets/zoom-manuel.webp'
 
@@ -50,6 +55,13 @@ const MATERIALS = [
   ['Nickel-plated brass', 'Nuts', 'Strong thread, protected surface'],
 ]
 
+const PRODUCT_IMAGES = {
+  'frp-sand-filter-tanks': filter,
+  'frp-skylight-dome': pyramid,
+  'frp-pyramid': range,
+  'frp-customized-manufacturer': filterRange,
+}
+
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
   const [previousSlide, setPreviousSlide] = useState(null)
@@ -76,7 +88,7 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <span className="eyebrow">FRP Manufacturer</span>
+            {/* <span className="eyebrow">FRP Manufacturer</span> */}
             <h1>
               <span>Leading FRP Manufacturer in India</span>
               <span className="hero-title-line" key={activeSlide}>{slide.title}</span>
@@ -121,11 +133,13 @@ export default function Home() {
                 onAnimationEnd={previousSlide !== null ? () => setPreviousSlide(null) : undefined}
               />
             </div>
-            {activeSlide < 2 && (
+            {activeSlide < 1 && (
               <>
                 <span className="chip c1"><i />Pressure gauge</span>
-                <span className="chip c2"><i />Multiport valve</span>
-                <span className="chip c3"><i />Side Manuel</span>
+                <span className="chip c2"><i />Side Manuel</span>
+
+
+                <span className="chip c3"><i />Multiport valve </span>
               </>
             )}
           </div>
@@ -156,10 +170,10 @@ export default function Home() {
           </Reveal>
           <div className="home-about-layout">
             <Reveal className="home-about-media">
-              <img src={range} alt="Technofibers swimming pool filter tanks in a range of sizes" loading="lazy" />
+              <img src={ab} alt="Technofibers swimming pool filter tanks in a range of sizes" loading="lazy" />
             </Reveal>
             <Reveal className="home-about-copy" delay={120}>
-              <h2>Engineered for Durability. Manufactured for the World.</h2>
+              <h2>FRP Solution for Residential and Commercial Projects</h2>
               <p>The growing demand for lightweight, corrosion-resistant and durable products has made Fibreglass Reinforced Plastic (FRP) a preferred choice across various industries.</p>
               <p>TechnoFibers is an FRP manufacturer and exporter based in Auroville, India, specialising in hand-laminated fibreglass swimming pool filtration tanks, FRP skylight domes, pyramids and customised fibreglass products.</p>
               <p>Combining skilled craftsmanship, manufacturing expertise and quality materials, we deliver reliable FRP solutions to customers globally. Our commitment to precision, durability and consistent quality drives every product we manufacture.</p>
@@ -169,7 +183,9 @@ export default function Home() {
         </div>
       </section>
 
-      <ProductShowcase />
+      <Services />
+
+      {/* <ProductShowcase /> */}
 
       {/* PRODUCTS */}
       <section className="sec" id="products">
@@ -177,14 +193,16 @@ export default function Home() {
           <Reveal className="sec-head">
             <span className="eyebrow">Products</span>
             <h2>What we make</h2>
-            <p>Hand-Laminated fibreglass Filtration tank for Swimming Pool - Produce Globally</p>
+            <p>Lightweight, durable and corrosion-resistant FRP solutions, built to international standards. </p>
           </Reveal>
           <div className="pgrid">
-            {PRODUCTS.map((p, k) => (
+            {PRODUCTS.slice(0, 5).map((p, k) => (
               <Reveal as="article" className={`pcard card ${k === 0 ? 'feat' : ''}`} key={p.slug} delay={k * 80}>
                 <Link to={`/products/${p.slug}`} className="pcard-link">
                   <div className="pcard-media">
-                    {k === 0 ? <img src={filter} alt={p.name} loading="lazy" /> : <ProductIcon name={p.icon} />}
+                    {PRODUCT_IMAGES[p.slug] || p.image
+                      ? <img src={PRODUCT_IMAGES[p.slug] || p.image} alt="" loading="lazy" />
+                      : <ProductIcon name={p.icon} />}
                   </div>
                   <div className="pcard-body">
                     <h3>{p.name}</h3>
@@ -198,62 +216,15 @@ export default function Home() {
         </div>
       </section>
 
-      {/* BUILT FOR */}
-      <section className="sec sec-tint">
-        <div className="wrap split">
-          <Reveal className="split-copy">
-            <span className="eyebrow">The filter</span>
-            <h2>Built for public swimming pools</h2>
-            <p>The main vessel is hand-laminated fibreglass, made to resist internal water pressure, pool chemicals and mechanical loads.</p>
-            <ul className="ticks">
-              <li><strong>Corrosion resistant</strong> FRP and PVC resist pool chemicals</li>
-              <li><strong>Strong vessel</strong> Factory tested at 3.75 bar</li>
-              <li><strong>Easy media access</strong> Side Manuel on FH-650, FH-800, FH-950</li>
-            </ul>
-          </Reveal>
-          <Reveal className="split-media" delay={120}>
-            <div className="duo">
-              <img src={zCover} alt="Top cover with pressure gauge" loading="lazy" />
-              <img src={zManuel} alt="Side Manuel on the blue tank" loading="lazy" />
-            </div>
-          </Reveal>
-        </div>
-      </section>
 
-      <Anatomy />
-      <Flow />
 
-      {/* MATERIALS */}
-      <section className="sec">
-        <div className="wrap">
-          <Reveal className="sec-head">
-            <span className="eyebrow">Materials</span>
-            <h2>What the filter is made of</h2>
-          </Reveal>
-          <Reveal className="table-wrap card">
-            <table>
-              <thead><tr><th>Material</th><th>Used for</th><th>Properties</th></tr></thead>
-              <tbody>{MATERIALS.map((r) => (<tr key={r[0]}><td data-l="Material"><strong>{r[0]}</strong></td><td data-l="Used for">{r[1]}</td><td data-l="Properties">{r[2]}</td></tr>))}</tbody>
-            </table>
-          </Reveal>
-        </div>
-      </section>
+      {/* <Anatomy />
+      <Flow /> */}
 
-      {/* PRESSURE */}
-      <section className="sec sec-navy">
-        <div className="wrap">
-          <Reveal className="sec-head light">
-            <span className="eyebrow">Pressure</span>
-            <h2>Operating and test pressure</h2>
-          </Reveal>
-          <div className="press">
-            <Reveal className="pbox dark"><b><CountUp to={2.5} decimals={2} /></b><span>bar operating pressure</span></Reveal>
-            <Reveal className="pbox mid" delay={100}><b><CountUp to={3.75} decimals={2} /></b><span>bar test pressure</span></Reveal>
-            <Reveal className="pbox bright" delay={200}><b><CountUp to={1.5} decimals={1} suffix="×" /></b><span>test-to-operating ratio</span></Reveal>
-          </div>
-          <p className="press-note">Test pressure checks vessel integrity at the factory. It is never the normal working pressure.</p>
-        </div>
-      </section>
+            <ClientLogos />
+
+
+
 
       {/* RANGE */}
       <section className="sec">
@@ -270,6 +241,8 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
+
+
 
       {/* CTA */}
       <section className="cta">

@@ -1,3 +1,5 @@
+import louverImage from '../assets/lo.jpeg'
+
 export const CONTACT = {
   phone: '+91 94433 97400',
   tel: '+919443397400',
@@ -11,7 +13,7 @@ export const PRODUCTS = [
   { slug: 'frp-skylight-dome', name: 'FRP Skylight Dome', short: 'Daylight through a strong, weather-resistant dome.', icon: 'dome' },
   { slug: 'frp-pyramid', name: 'FRP Pyramid', short: 'Pyramid that bring light into your space.', icon: 'pyramid' },
   
-  { slug: 'frp-louvers', name: 'FRP Louvers', short: 'Corrosion-resistant louvers for airflow and shade.', icon: 'louver' },
+  { slug: 'frp-louvers', name: 'FRP Louvers', short: 'Corrosion-resistant louvers for airflow and shade.', icon: 'louver', image: louverImage },
     { slug: 'frp-customized-manufacturer', name: 'FRP Customized Manufacturer', short: 'Custom FRP solutions for your project.', icon: 'louver' },
 
   { slug: 'frp-repair-renovation-work', name: 'FRP Repair & Renovation Work', short: 'Repair and renovation of existing FRP structures.', icon: 'repair' },
