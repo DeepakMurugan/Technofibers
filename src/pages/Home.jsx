@@ -173,7 +173,7 @@ export default function Home() {
             <Reveal className="home-about-copy" delay={120}>
               <h2>FRP Solution for Residential and Commercial Projects</h2>
               <p>The growing demand for lightweight, corrosion-resistant and durable products has made Fibreglass Reinforced Plastic (FRP) a preferred choice across various industries.</p>
-              <p>TechnoFibers is an FRP manufacturer and exporter based in Auroville, India, specialising in hand-laminated fibreglass swimming pool filtration tanks, FRP skylight domes, pyramids and customised fibreglass products.</p>
+              <p><b>TechnoFibers</b> is an FRP manufacturer and exporter based in Auroville, India, with <b>25+ years of experience </b>  in manufacturing hand-laminated fibreglass swimming pool filtration tanks, FRP skylight domes, pyramids and customised fibreglass products. </p>
               <p>Combining skilled craftsmanship, manufacturing expertise and quality materials, we deliver reliable FRP solutions to customers globally. Our commitment to precision, durability and consistent quality drives every product we manufacture.</p>
               <Link className="btn btn-primary home-about-link" to="/about">Know More About Us <Arrow /></Link>
             </Reveal>
