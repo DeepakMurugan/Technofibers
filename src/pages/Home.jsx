@@ -322,7 +322,7 @@ export default function Home() {
 
 
       {/* CTA */}
-      <section className="cta">
+      {/* <section className="cta">
         <div className="wrap cta-in">
           <Reveal>
             <h2>Need a quote or technical advice?</h2>
@@ -333,7 +333,7 @@ export default function Home() {
             <a className="btn btn-outline btn-lg" href={`tel:${CONTACT.tel}`}><PhoneIcon /> {CONTACT.phone}</a>
           </Reveal>
         </div>
-      </section>
+      </section> */}
     </>
   )
 }
