@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Reveal, { CountUp } from '../components/Reveal.jsx'
 import Anatomy from '../components/Anatomy.jsx'
@@ -63,22 +63,74 @@ const PRODUCT_IMAGES = {
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
   const [previousSlide, setPreviousSlide] = useState(null)
+  const [dragOffset, setDragOffset] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+  const [exitOffset, setExitOffset] = useState(0)
+  const [slideDirection, setSlideDirection] = useState(1)
+  const pointerStart = useRef(null)
   const slide = HERO_SLIDES[activeSlide]
 
-  const changeSlide = (nextSlide) => {
+  const changeSlide = (nextSlide, direction = 1) => {
     if (nextSlide === activeSlide) return
     setPreviousSlide(activeSlide)
+    setSlideDirection(direction)
     setActiveSlide(nextSlide)
   }
 
+  const handlePointerDown = (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    pointerStart.current = { id: event.pointerId, x: event.clientX, y: event.clientY }
+    event.currentTarget.setPointerCapture(event.pointerId)
+    setIsDragging(true)
+    setExitOffset(0)
+  }
+
+  const handlePointerMove = (event) => {
+    if (pointerStart.current === null || event.pointerId !== pointerStart.current.id) return
+
+    const distanceX = event.clientX - pointerStart.current.x
+    const distanceY = event.clientY - pointerStart.current.y
+    if (Math.abs(distanceX) <= Math.abs(distanceY)) return
+
+    setDragOffset(distanceX)
+  }
+
+  const handlePointerUp = (event) => {
+    if (pointerStart.current === null || event.pointerId !== pointerStart.current.id) return
+
+    const distanceX = event.clientX - pointerStart.current.x
+    const distanceY = event.clientY - pointerStart.current.y
+    pointerStart.current = null
+    setIsDragging(false)
+
+    if (Math.abs(distanceX) < 48 || Math.abs(distanceX) <= Math.abs(distanceY)) {
+      setDragOffset(0)
+      return
+    }
+
+    const direction = distanceX < 0 ? 1 : -1
+    setExitOffset(distanceX)
+    setDragOffset(0)
+    changeSlide((activeSlide + direction + HERO_SLIDES.length) % HERO_SLIDES.length, direction)
+  }
+
+  const handlePointerCancel = () => {
+    pointerStart.current = null
+    setIsDragging(false)
+    setDragOffset(0)
+  }
+
   useEffect(() => {
+    if (isDragging) return undefined
+
     const timer = window.setTimeout(() => {
       setPreviousSlide(activeSlide)
+      setSlideDirection(1)
       setActiveSlide((current) => (current + 1) % HERO_SLIDES.length)
     }, 5000)
 
     return () => window.clearTimeout(timer)
-  }, [activeSlide])
+  }, [activeSlide, isDragging])
 
   return (
     <>
@@ -96,48 +148,56 @@ export default function Home() {
               <Link className="btn btn-primary btn-lg" to="/request-a-quote">Request a Quote <Arrow /></Link>
               <a className="btn btn-ghost btn-lg" href="#products">Explore products</a>
             </div>
-            <div className="hero-pagination" aria-label="Choose a hero slide">
-              {HERO_SLIDES.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.title}
-                  aria-label={`Show slide ${index + 1}: ${item.title}`}
-                  aria-pressed={activeSlide === index}
-                  className={activeSlide === index ? 'active' : ''}
-                  onClick={() => changeSlide(index)}
-                ><span aria-hidden="true" /></button>
-              ))}
-            </div>
           </div>
 
-          <div className="hero-art" aria-hidden="false">
-            <img className="ring" src={ring} alt="" />
+          <div
+            className="hero-art"
+            aria-hidden="false"
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
+          >
+            <img className="ring" src={ring} alt="" draggable={false} />
             <div className="hero-product-mask">
               {previousSlide !== null && (
                 <img
                   key={`out-${previousSlide}`}
-                  className="hero-product hero-product-exit"
+                  className={`hero-product ${previousSlide === 0 ? 'hero-product-filter' : ''} hero-product-exit`}
                   src={HERO_SLIDES[previousSlide].image}
                   alt=""
                   aria-hidden="true"
+                  draggable={false}
+                  style={{
+                    '--drag-offset': `${exitOffset}px`,
+                    '--hero-exit-x': slideDirection > 0 ? '-155%' : '55%',
+                  }}
                 />
               )}
               <img
                 key={`in-${activeSlide}`}
-                className={`hero-product ${previousSlide !== null ? 'hero-product-enter' : ''}`}
                 src={slide.image}
                 alt={slide.alt}
                 fetchPriority={activeSlide === 0 ? 'high' : undefined}
-                onAnimationEnd={previousSlide !== null ? () => setPreviousSlide(null) : undefined}
+                onAnimationEnd={previousSlide !== null ? () => {
+                  setPreviousSlide(null)
+                  setExitOffset(0)
+                } : undefined}
+                draggable={false}
+                className={`hero-product ${activeSlide === 0 ? 'hero-product-filter' : ''} ${previousSlide !== null ? 'hero-product-enter' : ''} ${isDragging ? 'hero-product-dragging' : ''}`}
+                style={{
+                  transform: dragOffset ? `translate(calc(-50% + ${dragOffset}px), -50%)` : undefined,
+                  '--hero-enter-x': slideDirection > 0 ? '55%' : '-155%',
+                }}
               />
             </div>
             {activeSlide < 1 && (
               <>
                 <span className="chip c1"><i />Pressure gauge</span>
-                <span className="chip c2"><i />Side Manuel</span>
+                <span className="chip c2"><i />Multiport valve  </span>
 
 
-                <span className="chip c3"><i />Multiport valve </span>
+                <span className="chip c3"><i />Side Manuel </span>
               </>
             )}
           </div>
@@ -224,21 +284,7 @@ export default function Home() {
 
 
 
-      {/* RANGE */}
-      <section className="sec">
-        <div className="wrap split">
-          <Reveal className="split-media">
-            <div className="card photo"><img src={range} alt="Technofibers filter range lined up" loading="lazy" /></div>
-          </Reveal>
-          <Reveal className="split-copy" delay={120}>
-            <span className="eyebrow">Model data</span>
-            <h2>Sizes and performance</h2>
-            <p>Seven models to match your pool, from the compact F-500 to the FH-950. Flow rates are rated at 50, 40 and 35 m/h filtration velocity.</p>
-            <div className="models">{MODELS.map((m) => (<span key={m}>{m}</span>))}</div>
-            <Link className="btn btn-primary" to="/downloads">Download the catalogue <Arrow /></Link>
-          </Reveal>
-        </div>
-      </section>
+      
 
 
 

@@ -20,11 +20,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+
   return (
     <>
       <ScrollToTop />
       <Header />
-      <main>
+      <main className={pathname.startsWith('/products/') ? 'product-page' : ''}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
