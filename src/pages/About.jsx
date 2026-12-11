@@ -17,7 +17,7 @@ const VALUES = [
 export default function About() {
   return (
     <>
-      <PageHero crumb="About us" eyebrow="About us" title="Making FRP products by hand" text="Technofibers builds strong, corrosion-resistant fibreglass products, from swimming pool filtration tanks to skylights and louvers." />
+      <PageHero crumb="About us" eyebrow="About us" title="Making FRP products by hand" text="" />
 
       <section className="sec">
         <div className="wrap split">

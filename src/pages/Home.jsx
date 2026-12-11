@@ -137,7 +137,8 @@ export default function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="wrap hero-in">
-          <div className="hero-copy">
+          <div className="hero-copy">Products
+
             {/* <span className="eyebrow">FRP Manufacturer</span> */}
             <h1>
               <span>Leading FRP Manufacturer in India</span>
@@ -249,7 +250,7 @@ export default function Home() {
       <section className="sec" id="products">
         <div className="wrap">
           <Reveal className="sec-head">
-            <span className="eyebrow">Products</span>
+            {/* <span className="eyebrow">Products</span> */}
             <h2>Our Products</h2>
             <p>Lightweight, durable and corrosion-resistant FRP solutions, built to international standards. </p>
           </Reveal>
