@@ -143,7 +143,7 @@ export default function Home() {
               <span>Leading FRP Manufacturer in India</span>
               <span className="hero-title-line" key={activeSlide}>{slide.title}</span>
             </h1>
-            <p>Swimming pool filtration tanks, skylight domes and pyramids, louvers, and FRP repair and renovation work.</p>
+            <p>Specialising in fibreglass manufacturing and customised FRP solutions for global customers.</p>
             <div className="hero-btns">
               <Link className="btn btn-primary btn-lg" to="/request-a-quote">Request a Quote <Arrow /></Link>
               <a className="btn btn-ghost btn-lg" href="#products">Explore products</a>
@@ -339,6 +339,6 @@ export default function Home() {
 
     </>
 
-    
+
   )
 }
