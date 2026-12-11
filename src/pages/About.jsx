@@ -17,7 +17,7 @@ const VALUES = [
 export default function About() {
   return (
     <>
-      <PageHero crumb="About us" eyebrow="About us" title="Making FRP products by hand since 1974" text="Technofibers builds strong, corrosion-resistant fibreglass products, from swimming pool filtration tanks to skylights and louvers." />
+      <PageHero crumb="About us" eyebrow="About us" title="Making FRP products by hand" text="Technofibers builds strong, corrosion-resistant fibreglass products, from swimming pool filtration tanks to skylights and louvers." />
 
       <section className="sec">
         <div className="wrap split">
@@ -30,7 +30,7 @@ export default function About() {
           <Reveal className="split-copy" delay={120}>
             <span className="eyebrow">Our story</span>
             <h2>Fibreglass craft, five decades on</h2>
-            <p>Since {CONTACT.since}, Technofibers has been hand-laminating fibreglass products. Our flagship range of laminated sand filters is made for public swimming pools, with vessels built to resist water pressure, pool chemicals and mechanical loads.</p>
+            <p>Technofibers hand-laminates fibreglass products. Its flagship range of laminated sand filters serves public swimming pools; the vessels are built to resist water pressure, pool chemicals and mechanical loads.</p>
             <p>Alongside filtration tanks, we make FRP skylight domes and pyramids and louvers, and we take on repair and renovation of existing FRP work.</p>
             <Link className="btn btn-primary" to="/contact">Talk to our team <Arrow /></Link>
           </Reveal>

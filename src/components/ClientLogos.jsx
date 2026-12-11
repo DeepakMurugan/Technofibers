@@ -1,15 +1,15 @@
-import la2 from '../assets/la2.png'
-import la3 from '../assets/la3.png'
-import lo1 from '../assets/lo1.png'
-import lo2 from '../assets/lo2.png'
-import log from '../assets/log.webp'
+import la2 from '../assets/mathirmandir.png'
+import la3 from '../assets/leela.jpg'
+import lo1 from '../assets/Hidesign.svg'
+import lo2 from '../assets/jayabheri.png'
+import log from '../assets/last.png'
 
 const CLIENT_LOGOS = [
-  { src: la2, alt: 'Kajaria' },
-  { src: la3, alt: 'Parryware' },
-  { src: lo1, alt: 'UltraTech Cement' },
-  { src: lo2, alt: 'Orbit Wires & Cables' },
-  { src: log, alt: 'Pulkit TMT Bars' },
+  { src: la2, alt: 'mathirmandir', className: 'client-logo-mathirmandir' },
+  { src: la3, alt: 'leela palace ', className: 'client-logo-leela' },
+  { src: lo1, alt: 'Hidesign' },
+  { src: lo2, alt: 'Jayabheri' },
+  { src: log, alt: 'last school' },
 ]
 
 export default function ClientLogos() {
@@ -26,7 +26,7 @@ export default function ClientLogos() {
           {[false, true].map((duplicate) => (
             <div className="clients-group" key={String(duplicate)} aria-hidden={duplicate}>
               {CLIENT_LOGOS.map((client) => (
-                <div className="client-logo" key={client.alt}>
+                <div className={client.className ? `client-logo ${client.className}` : 'client-logo'} key={client.alt}>
                   <img src={client.src} alt={duplicate ? '' : client.alt} loading="lazy" />
                 </div>
               ))}

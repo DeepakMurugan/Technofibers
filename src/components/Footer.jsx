@@ -11,7 +11,7 @@ export default function Footer() {
             <img src={logo} alt="" width="34" height="42" />
             <span className="brand-word">technofibers</span>
           </Link>
-          <p>Hand-laminated FRP products since {CONTACT.since}.</p>
+          <p>FRP manufacturer and exporter based in Auroville, India, delivering customised fibreglass solutions worldwide.</p>
           <div className="ftr-contact">
             <a href={`tel:${CONTACT.tel}`}>{CONTACT.phone}</a>
             <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>

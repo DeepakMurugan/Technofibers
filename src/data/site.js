@@ -6,6 +6,7 @@ export const CONTACT = {
   email: 'techfiberanbu@gmail.com',
   web: 'technofibers.in',
   since: 2000,
+  address: '102, Divan Kandappa Nagar, North Periya Mudhaliarchavady, Kottakuppam, Tamil Nadu 605104, India',
 }
 
 export const PRODUCTS = [
