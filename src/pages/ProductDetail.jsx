@@ -1,0 +1,245 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { Arrow, FeatureIcon, PhoneIcon } from '../components/Icons.jsx'
+import ComingSoon from './ComingSoon.jsx'
+import { CONTACT, PRODUCTS } from '../data/site.js'
+import { PRODUCT_PAGE_DETAILS } from '../data/productPages.js'
+
+function ProductImageCarousel({ images, label }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const pointerStartX = useRef(null)
+
+  useEffect(() => {
+    if (images.length < 2 || paused) return undefined
+
+    const intervalId = window.setInterval(() => {
+      setActiveIndex((index) => (index + 1) % images.length)
+    }, 5000)
+
+    return () => window.clearInterval(intervalId)
+  }, [images.length, paused])
+
+  const moveSlide = (direction) => {
+    setActiveIndex((index) => (index + direction + images.length) % images.length)
+  }
+
+  const handlePointerUp = (event) => {
+    if (pointerStartX.current === null) return
+
+    const distance = event.clientX - pointerStartX.current
+    pointerStartX.current = null
+    if (Math.abs(distance) > 40) moveSlide(distance < 0 ? 1 : -1)
+  }
+
+  return (
+    <div
+      className="product-overview-carousel"
+      role="group"
+      aria-label={`${label} images`}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false)
+      }}
+      onPointerDown={(event) => { pointerStartX.current = event.clientX }}
+      onPointerUp={handlePointerUp}
+      onPointerCancel={() => { pointerStartX.current = null }}
+    >
+      {images.map((image, index) => (
+        <img
+          className={`product-overview-slide${index === activeIndex ? ' is-active' : ''}`}
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          aria-hidden={index !== activeIndex}
+          draggable="false"
+        />
+      ))}
+      {images.length > 1 && (
+        <>
+          <button
+            className="product-overview-carousel-button previous"
+            type="button"
+            aria-label="Previous product image"
+            onClick={() => moveSlide(-1)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button
+            className="product-overview-carousel-button next"
+            type="button"
+            aria-label="Next product image"
+            onClick={() => moveSlide(1)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
+        </>
+      )}
+    </div>
+  )
+}
+
+export default function ProductDetail() {
+  const { slug } = useParams()
+  const product = PRODUCTS.find((item) => item.slug === slug)
+  const details = slug ? PRODUCT_PAGE_DETAILS[slug] : undefined
+
+  if (!product || !details) return <ComingSoon />
+
+  const catalogHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Product catalogue request: ${details.title}`)}`
+
+  return (
+    <>
+      <section className="product-detail-hero">
+        <div className="wrap">
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link to="/">Home</Link> <span>/</span> <Link to="/#products">Products</Link> <span>/</span> <b>{details.title}</b>
+          </nav>
+          <div className="product-detail-hero-grid">
+            <div className="product-detail-intro">
+              <span className="eyebrow">{details.eyebrow}</span>
+              <h1>{details.title}</h1>
+              <p>{details.lead}</p>
+              <div className="product-detail-actions">
+                <Link className="btn btn-primary btn-lg" to="/contact">{details.quoteLabel} <Arrow /></Link>
+                {details.catalogRequest && <a className="btn btn-ghost btn-lg" href={catalogHref}>{details.catalogLabel} <Arrow /></a>}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className="waves" aria-hidden="true">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path className="w1" d="M0 60 C240 120 480 0 720 50 S1200 110 1440 40 V120 H0z" />
+            <path className="w2" d="M0 80 C260 20 520 120 760 70 S1220 20 1440 80 V120 H0z" />
+          </svg>
+        </div>
+      </section>
+
+      {details.overview && (
+        <section className="sec product-overview" aria-labelledby={`product-overview-${slug}`}>
+          <div className="wrap">
+            <div className="product-overview-layout">
+              <ProductImageCarousel
+                images={details.overviewImages || [{ src: details.image, alt: details.imageAlt }]}
+                label={details.title}
+              />
+              <div className="product-overview-content">
+                <div className="product-section-heading">
+                  {details.overviewEyebrow && <span className="eyebrow">{details.overviewEyebrow}</span>}
+                  <h2 id={`product-overview-${slug}`}>{details.overviewHeading}</h2>
+                </div>
+                <div className="product-overview-copy">
+                  {details.overview.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {details.features && (
+        <section className="sec sec-tint" aria-labelledby={`product-features-${slug}`}>
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id={`product-features-${slug}`}>{details.featuresHeading}</h2>
+            </div>
+            <div className="product-feature-grid">
+              {details.features.map((feature, index) => (
+                <article className="card product-feature-card" key={feature.title}>
+                  <span className="product-feature-mark" aria-hidden="true">
+                    <FeatureIcon name={feature.icon || ['stack', 'gauge', 'shield', 'settings', 'drops', 'cube'][index % 6]} />
+                  </span>
+                  <h3>{feature.title}</h3>
+                  {feature.text && <p>{feature.text}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {details.rangeRows && (
+        <section className="sec product-range" aria-labelledby={`product-range-${slug}`}>
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id={`product-range-${slug}`}>Product Range - Our Model</h2>
+            </div>
+            <div className="product-table-wrap">
+              <div className="product-table-title">Product Range &amp; Dimensions</div>
+              <table className="product-data-table">
+                <thead>
+                  <tr><th>Product Code</th><th>Description</th><th>Height (cm)</th></tr>
+                </thead>
+                <tbody>
+                  {details.rangeRows.map((row) => (
+                    <tr key={row.code}>
+                      <td data-l="Product Code">{row.code}</td>
+                      <td data-l="Description">{row.description}</td>
+                      <td data-l="Height (cm)">{row.height}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {details.applications && (
+        <section className="sec" aria-labelledby={`product-applications-${slug}`}>
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id={`product-applications-${slug}`}>Product Applications</h2>
+            </div>
+            <ul className="product-application-grid">
+              {details.applications.map((application, index) => (
+                <li className="card product-application" key={application}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <strong>{application}</strong>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {details.specifications && (
+        <section className="sec sec-tint" aria-labelledby={`product-specifications-${slug}`}>
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 id={`product-specifications-${slug}`}>{details.specificationsHeading}</h2>
+            </div>
+            <div className="product-table-wrap">
+              <table className="product-data-table">
+                <thead>
+                  <tr><th>Parameter</th><th>Details</th></tr>
+                </thead>
+                <tbody>
+                  {details.specifications.map((specification) => (
+                    <tr key={specification.parameter}>
+                      <td data-l="Parameter">{specification.parameter}</td>
+                      <td data-l="Details">{specification.details}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {details.bottomContact && (
+        <section className="cta product-detail-cta" aria-label="Contact TechnoFibers">
+          <div className="wrap cta-in">
+            <div className="cta-btns">
+              <Link className="btn btn-white btn-lg" to="/contact">{details.quoteLabel}</Link>
+              <a className="btn btn-outline btn-lg" href={`tel:${CONTACT.tel}`}><PhoneIcon /> {CONTACT.phone}</a>
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  )
+}

@@ -15,6 +15,27 @@ export function ProductIcon({ name }) {
   )
 }
 
+const featurePaths = {
+  stack: (<><path d="m3 7 9-4 9 4-9 4-9-4Z" /><path d="m3 12 9 4 9-4M3 17l9 4 9-4" /></>),
+  gauge: (<><path d="M4 19a9 9 0 1 1 16 0" /><path d="m12 13 4-4M7 19h10" /></>),
+  shield: (<><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" /><path d="m9 12 2 2 4-4" /></>),
+  settings: (<><path d="M12 3v2M12 19v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></>),
+  drops: (<><path d="M12 3.5S6 10 6 14a6 6 0 0 0 12 0c0-4-6-10.5-6-10.5Z" /><path d="M19 11s-3 3.3-3 5.2a3 3 0 0 0 6 0c0-1.9-3-5.2-3-5.2Z" /></>),
+  cube: (<><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z" /><path d="m3.5 8.3 8.5 5 8.5-5M12 13.3V21" /></>),
+  sun: (<><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" /></>),
+  feather: (<><path d="M20.2 3.8c-5.8-1-12.7 2-14.9 7.2-1.2 2.8-.5 5.5 1.5 7.2 1.7 1.5 4.4 1.7 6.9.4 5-2.7 7.4-9.2 6.5-14.8Z" /><path d="M4 21c3-5 7-8 13-12" /><path d="m9 16-1-4m5 1 1-4" /></>),
+  ruler: (<><path d="M4 7h16v10H4z" /><path d="M8 7v4m4-4v2m4-2v4m4-4v2" /></>),
+  building: (<><path d="M4 21V5l8-3 8 3v16M4 10h16M9 10v3m6-3v3m-6 3v2m6-2v2M2 21h20" /></>),
+}
+
+export function FeatureIcon({ name }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" {...s}>
+      {featurePaths[name] || featurePaths.stack}
+    </svg>
+  )
+}
+
 export const Arrow = () => (
   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" {...s}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
 )
