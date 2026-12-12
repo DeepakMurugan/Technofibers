@@ -7,7 +7,7 @@ import logo from '../assets/logo.png'
 import LocationSection from '../components/LocationSection.jsx'
 
 const PROFILE = [
-  'Based in Auroville, India, TechnoFibers is an established Fibreglass Reinforced Plastic (FRP) manufacturer and exporter with over 25 years of manufacturing experience.',
+  'Based in Auroville, India, TechnoFibers is an established Fibreglass Reinforced Plastic (FRP) manufacturer and exporter with over  25 years of manufacturing experience.',
   'Our expertise spans hand-laminated fibreglass swimming pool filtration tanks, FRP skylight domes, pyramids, louvers and customised composite products for residential, commercial and architectural applications.',
   'With a strong foundation in skilled craftsmanship and manufacturing expertise, we develop products that combine functionality, durability and design flexibility. Our approach focuses on understanding customer requirements and delivering reliable, application-specific solutions.',
   'Serving domestic and international customers, TechnoFibers continues to focus on consistent manufacturing quality, product development and long-term business relationships.',
@@ -33,7 +33,7 @@ export default function About() {
           </Reveal>
           <div className="about-profile-content">
             <Reveal className="sec-head about-profile-heading">
-              <h2 id="about-company-profile">Company Profile – Who We Are</h2>
+              <h2 id="about-company-profile"> Who We Are</h2>
             </Reveal>
             <Reveal className="about-profile-copy" delay={100}>
               {PROFILE.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

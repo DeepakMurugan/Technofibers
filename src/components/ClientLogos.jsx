@@ -18,7 +18,7 @@ export default function ClientLogos() {
       <div className="wrap">
         <div className="clients-head">
           <span className="eyebrow">Trusted by</span>
-          <h2 id="clients-title"><span>Our</span> Clients</h2>
+          <h2 id="clients-title">Our Clients</h2>
         </div>
       </div>
       <div className="clients-viewport" role="region" aria-label="Client logos">

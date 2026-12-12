@@ -206,7 +206,7 @@ export default function ProductDetail() {
       )}
 
       {details.specifications && (
-        <section className="sec sec-tint" aria-labelledby={`product-specifications-${slug}`}>
+        <section className="sec sec-tint product-specifications" aria-labelledby={`product-specifications-${slug}`}>
           <div className="wrap">
             <div className="sec-head">
               <h2 id={`product-specifications-${slug}`}>{details.specificationsHeading}</h2>
