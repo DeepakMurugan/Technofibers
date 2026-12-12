@@ -137,7 +137,7 @@ export default function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="wrap hero-in">
-          <div className="hero-copy">Products
+          <div className="hero-copy">
 
             {/* <span className="eyebrow">FRP Manufacturer</span> */}
             <h1>
