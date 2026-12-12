@@ -95,7 +95,7 @@ export default function ProductDetail() {
       <section className="product-detail-hero">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span>/</span> <Link to="/#products">Products</Link> <span>/</span> <b>{details.title}</b>
+            <Link to="/">Home</Link> <span>/</span> <Link to="/#products">Products</Link> <span>/</span> <b>{details.title.replace(/^Hand-Laminated\s+/i, '')}</b>
           </nav>
           <div className="product-detail-hero-grid">
             <div className="product-detail-intro">
@@ -107,6 +107,11 @@ export default function ProductDetail() {
                 {details.catalogRequest && <a className="btn btn-ghost btn-lg" href={catalogHref}>{details.catalogLabel} <Arrow /></a>}
               </div>
             </div>
+            {details.image && (
+              <div className="product-detail-hero-media">
+                <img src={details.image} alt={details.imageAlt || details.title} loading="eager" />
+              </div>
+            )}
           </div>
         </div>
         <div className="waves" aria-hidden="true">
