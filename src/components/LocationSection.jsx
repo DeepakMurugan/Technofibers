@@ -23,7 +23,7 @@ export default function LocationSection() {
             </div>
           </div>
           <div className="location-section-map">
-            <h3>Map Pin</h3>
+            {/* <h3>Map Pin</h3> */}
             <iframe
               title="Technofibers location map"
               src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3902.8346161382965!2d79.8453775!3d11.985943100000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a53656aa8f015b5%3A0xe68a6083bcc0ce05!2sTechnofibers%20-%20FRP%20Manufactures%20%26%20Exporters!5e0!3m2!1sen!2sin!4v1796988233082!5m2!1sen!2sin"

@@ -20,6 +20,7 @@ import lov from '../assets/lo.jpeg'
 import filterRange from '../assets/range.webp'
 import zCover from '../assets/zoom-cover.webp'
 import zManuel from '../assets/zoom-manuel.webp'
+import globalMap from '../assets/map.jpeg'
 
 const HERO_SLIDES = [
   {
@@ -283,6 +284,19 @@ export default function Home() {
             <ClientLogos />
 
       <LocationSection />
+
+      <section className="global-reach" aria-labelledby="global-reach-title">
+        <div className="wrap">
+          <Reveal className="global-reach-heading">
+            <span className="eyebrow">International client network</span>
+            <h2 id="global-reach-title">Our Global Reach</h2>
+            <p>From our base in Auroville, India, we serve customers across India and international markets.</p>
+          </Reveal>
+          <Reveal className="global-reach-map" delay={100}>
+            <img src={globalMap} alt="World map illustration showing a connection between India and Italy" loading="lazy" />
+          </Reveal>
+        </div>
+      </section>
 
 
 
