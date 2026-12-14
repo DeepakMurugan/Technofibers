@@ -1,4 +1,4 @@
-import louverImage from '../assets/lo.jpeg'
+import louverImage from '../assets/lo.png'
 
 export const CONTACT = {
   phone: '+91 94433 97400',

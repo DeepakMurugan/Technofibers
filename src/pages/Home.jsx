@@ -11,10 +11,10 @@ import { ProductIcon, Arrow, PhoneIcon } from '../components/Icons.jsx'
 import { PRODUCTS, MODELS, CONTACT } from '../data/site.js'
 import filter from '../assets/filter.webp'
 import ring from '../assets/ring.webp'
-import range from '../assets/d1.jpeg'
-import pyramid from '../assets/d2.jpeg'
+import range from '../assets/d1.png'
+import pyramid from '../assets/d2.png'
 import ab from '../assets/ab.jpeg'
-import lov from '../assets/lo.jpeg'
+import lov from '../assets/lo.png'
 
 
 import filterRange from '../assets/range.webp'
@@ -197,10 +197,9 @@ export default function Home() {
             {activeSlide < 1 && (
               <>
                 <span className="chip c1"><i />Pressure gauge</span>
-                <span className="chip c2"><i />Multiport valve  </span>
+                <span className="chip c2"><i />Multiport valve</span>
 
-
-                <span className="chip c3"><i />Side Manuel </span>
+                <span className="chip c3"><i />Side Manuel</span>
               </>
             )}
           </div>

@@ -1,8 +1,8 @@
 import filter from '../assets/filter.webp'
 import cutaway from '../assets/cutaway.webp'
 import range from '../assets/range.webp'
-import domeDetail from '../assets/d1.jpeg'
-import dome from '../assets/d2.jpeg'
+import domeDetail from '../assets/d1.png'
+import dome from '../assets/d2.png'
 import pyramid from '../assets/pyramid.jpeg'
 
 export const PRODUCT_PAGE_DETAILS = {

@@ -1,5 +1,5 @@
 import la2 from '../assets/mathirmandir.png'
-import la3 from '../assets/leela.jpg'
+import la3 from '../assets/lee.png'
 import lo1 from '../assets/Hidesign.svg'
 import lo2 from '../assets/Jayabheri.png'
 import log from '../assets/last.png'
