@@ -19,7 +19,7 @@ const SERVICES = [
   {
     title: 'Packaging & Global Exports',
     description: 'We focus on secure product packaging and coordinated international shipments to meet customer requirements globally.',
-    icon: 'installation',
+    icon: 'globe',
   },
 ]
 
@@ -27,9 +27,8 @@ function ServiceIcon({ name }) {
   const icons = {
     design: (
       <>
-        <circle cx="24" cy="24" r="15" />
-        <path d="M24 9v15l11 11M11 37h15M11 37v-9" />
-        <circle cx="24" cy="24" r="2" />
+        <path d="M24 9v8M24 17 13 40M24 17 35 40M17 26h14" />
+        <circle cx="24" cy="9" r="3" />
       </>
     ),
     tooling: (
@@ -44,10 +43,10 @@ function ServiceIcon({ name }) {
         <path d="M15 34h4M25 34h4M34 34h2" />
       </>
     ),
-    installation: (
+    globe: (
       <>
-        <path d="M8 34v-6a16 16 0 0 1 32 0v6z" />
-        <path d="M5 34h38v5H5zM24 12v7M16 15l4 6M32 15l-4 6" />
+        <circle cx="24" cy="24" r="16" />
+        <path d="M8 24h32M24 8c5 4 8 10 8 16s-3 12-8 16M24 8c-5 4-8 10-8 16s3 12 8 16" />
       </>
     ),
   }
