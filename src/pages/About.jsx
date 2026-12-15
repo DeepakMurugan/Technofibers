@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { Arrow } from '../components/Icons.jsx'
 import ClientLogos from '../components/ClientLogos.jsx'
-import range from '../assets/range.webp'
+import aboutHero from '../assets/about.png'
 import logo from '../assets/logo.png'
 import LocationSection from '../components/LocationSection.jsx'
 
@@ -17,7 +17,7 @@ export default function About() {
   return (
     <>
       <section className="about-hero">
-        <img className="about-hero-image" src={range} alt="" aria-hidden="true" />
+        <img className="about-hero-image" src={aboutHero} alt="" aria-hidden="true" />
         <div className="wrap about-hero-content">
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span>/</span> <b>About / Technofibers</b>

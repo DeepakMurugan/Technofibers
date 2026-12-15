@@ -8,7 +8,7 @@ export default function LocationSection() {
         <div className="location-section-grid">
           <div className="location-section-copy">
             <h2 id="location-section-title">Our Location</h2>
-            <p className="location-section-company">TechnoFibers</p>
+            <p className="location-section-company">Technofibers - FRP Manufactures & Exporters</p>
             <h3>Address</h3>
             <address>{CONTACT.address}</address>
             <div className="location-section-contact">
