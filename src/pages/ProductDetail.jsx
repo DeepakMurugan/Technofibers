@@ -15,7 +15,7 @@ function ProductImageCarousel({ images, label }) {
 
     const intervalId = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % images.length)
-    }, 5000)
+    }, 3000)
 
     return () => window.clearInterval(intervalId)
   }, [images.length, paused])

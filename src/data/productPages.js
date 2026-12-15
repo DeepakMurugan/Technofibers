@@ -88,7 +88,7 @@ export const PRODUCT_PAGE_DETAILS = {
     ],
     bottomContact: true,
   },
-  'frp-pyramid': {
+  'frp-skylight-pyramid': {
     eyebrow: 'ARCHITECTURAL DAYLIGHTING SOLUTIONS',
     title: 'FRP Skylight Pyramids',
     lead: 'Designed to transform roof openings into natural daylight sources for modern architectural spaces.',

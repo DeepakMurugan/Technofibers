@@ -13,7 +13,7 @@ import filter from '../assets/filter.webp'
 import ring from '../assets/ring.webp'
 import range from '../assets/d1.png'
 import pyramid from '../assets/d2.png'
-import ab from '../assets/ab.jpeg'
+import ab from '../assets/abb.jpeg'
 import lov from '../assets/lo.png'
 
 
@@ -58,7 +58,7 @@ const MATERIALS = [
 const PRODUCT_IMAGES = {
   'frp-sand-filter-tanks': filter,
   'frp-skylight-dome': pyramid,
-  'frp-pyramid': range,
+  'frp-skylight-pyramid': range,
   'frp-customized-manufacturer': filterRange,
 }
 
@@ -129,7 +129,7 @@ export default function Home() {
       setPreviousSlide(activeSlide)
       setSlideDirection(1)
       setActiveSlide((current) => (current + 1) % HERO_SLIDES.length)
-    }, 5000)
+    }, 3000)
 
     return () => window.clearTimeout(timer)
   }, [activeSlide, isDragging])
@@ -284,7 +284,7 @@ export default function Home() {
 
       <LocationSection />
 
-      <section className="global-reach" aria-labelledby="global-reach-title">
+      <section className="global-reach" id="international" aria-labelledby="global-reach-title">
         <div className="wrap">
           <Reveal className="global-reach-heading">
             <span className="eyebrow">International client network</span>

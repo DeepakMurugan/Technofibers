@@ -8,9 +8,9 @@ export default function Header() {
   const [open, setOpen] = useState(false)
   const [sub, setSub] = useState(null)
   const [scrolled, setScrolled] = useState(false)
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
 
-  useEffect(() => { setOpen(false); setSub(null) }, [pathname])
+  useEffect(() => { setOpen(false); setSub(null) }, [pathname, hash])
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8)
     on()
@@ -37,7 +37,22 @@ export default function Header() {
                 {item.children ? (
                   <>
                     <div className="row">
-                      <NavLink to={item.to} end={item.to === '/'} className="navlink">{item.label}</NavLink>
+                      <NavLink
+                        to={item.to}
+                        end={item.to === '/'}
+                        className={({ isActive }) => {
+                          const childIsActive = item.children.some((child) =>
+                            pathname === child.to || pathname.startsWith(`${child.to}/`)
+                          )
+                          const sectionIsActive = item.to.includes('#') &&
+                            pathname === item.to.split('#')[0] &&
+                            hash === `#${item.to.split('#')[1]}`
+                          const routeIsActive = !item.to.includes('#') && item.to !== '/' && isActive
+                          return `navlink${(routeIsActive || sectionIsActive || childIsActive) ? ' active' : ''}`
+                        }}
+                      >
+                        {item.label}
+                      </NavLink>
                       <button className="chev" aria-label={`Toggle ${item.label} menu`} aria-expanded={sub === item.label} onClick={() => setSub(sub === item.label ? null : item.label)}>
                         <Chevron />
                       </button>
@@ -49,7 +64,15 @@ export default function Header() {
                     </ul>
                   </>
                 ) : (
-                  <NavLink to={item.to} end={item.to === '/'} className="navlink">{item.label}</NavLink>
+                  <NavLink
+                    to={item.to}
+                    end={item.to === '/'}
+                    className={({ isActive }) =>
+                      `navlink${(isActive && (item.to !== '/' || !hash)) ? ' active' : ''}`
+                    }
+                  >
+                    {item.label}
+                  </NavLink>
                 )}
               </li>
             ))}
