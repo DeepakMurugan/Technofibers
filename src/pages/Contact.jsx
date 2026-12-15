@@ -1,10 +1,13 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import PageHero from '../components/PageHero.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { PhoneBig, MailIcon, GlobeIcon, Arrow } from '../components/Icons.jsx'
 import { CONTACT, PRODUCTS } from '../data/site.js'
 
 export default function Contact() {
+  const { pathname } = useLocation()
+  const isEnquiry = pathname === '/enquiry'
   const [f, setF] = useState({ name: '', phone: '', email: '', product: '', message: '' })
   const [sent, setSent] = useState(false)
   const on = (k) => (e) => setF({ ...f, [k]: e.target.value })
@@ -20,7 +23,12 @@ export default function Contact() {
 
   return (
     <>
-      <PageHero crumb="Contact us" eyebrow="Reach us" title="Contact us" text="Questions about a product, a model or a repair job? Call, email or send us a message." />
+      <PageHero
+        crumb={isEnquiry ? 'Enquiry' : 'Contact us'}
+        eyebrow={isEnquiry ? 'Product Enquiry' : 'Reach us'}
+        title={isEnquiry ? 'Business Enquiry' : 'Contact us'}
+        text={isEnquiry ? 'Tell us about your product or project, and our team will get back to you.' : 'Questions about a product, a model or a repair job? Call, email or send us a message.'}
+      />
 
       <section className="sec">
         <div className="wrap contact">

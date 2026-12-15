@@ -81,13 +81,85 @@ function ProductImageCarousel({ images, label }) {
   )
 }
 
+function ProductApplicationsCarousel({ applications }) {
+  const trackRef = useRef(null)
+
+  const scrollByCard = (direction) => {
+    const track = trackRef.current
+    const card = track?.querySelector('.product-application')
+    if (!track || !card) return
+
+    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
+    track.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: 'smooth',
+    })
+  }
+
+  return (
+    <div className="product-application-slider">
+      <div className="product-application-controls">
+        <button
+          className="product-application-control"
+          type="button"
+          aria-label="Previous product application"
+          onClick={() => scrollByCard(-1)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button
+          className="product-application-control"
+          type="button"
+          aria-label="Next product application"
+          onClick={() => scrollByCard(1)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+      <ul
+        className="product-application-grid"
+        ref={trackRef}
+        tabIndex={0}
+        aria-label="Product application images"
+      >
+        {applications.map((application) => (
+          <li className="card product-application" key={application.title}>
+            <img src={application.src} alt={application.alt} loading="lazy" />
+            <strong>{application.title}</strong>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 export default function ProductDetail() {
   const { slug } = useParams()
+  const [heightUnit, setHeightUnit] = useState('cm')
   const product = PRODUCTS.find((item) => item.slug === slug)
   const details = slug ? PRODUCT_PAGE_DETAILS[slug] : undefined
 
+  useEffect(() => {
+    if (!details?.metaTitle && !details?.metaDescription) return undefined
+
+    const previousTitle = document.title
+    const description = document.querySelector('meta[name="description"]')
+    const previousDescription = description?.getAttribute('content')
+
+    if (details.metaTitle) document.title = details.metaTitle
+    if (details.metaDescription && description) description.setAttribute('content', details.metaDescription)
+
+    return () => {
+      document.title = previousTitle
+      if (description && previousDescription !== null && previousDescription !== undefined) {
+        description.setAttribute('content', previousDescription)
+      }
+    }
+  }, [details])
+
   if (!product || !details) return <ComingSoon />
 
+  const overviewImages = details.overviewImages || (details.image ? [{ src: details.image, alt: details.imageAlt }] : [])
   const catalogHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Product catalogue request: ${details.title}`)}`
 
   return (
@@ -97,13 +169,13 @@ export default function ProductDetail() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span>/</span> <Link to="/#products">Products</Link> <span>/</span> <b>{details.title.replace(/^Hand-Laminated\s+/i, '')}</b>
           </nav>
-          <div className="product-detail-hero-grid">
+          <div className={`product-detail-hero-grid${details.image ? '' : ' no-media'}`}>
             <div className="product-detail-intro">
               <span className="eyebrow">{details.eyebrow}</span>
               <h1>{details.title}</h1>
               <p>{details.lead}</p>
               <div className="product-detail-actions">
-                <Link className="btn btn-primary btn-lg" to="/contact">{details.quoteLabel} <Arrow /></Link>
+                <Link className="btn btn-primary btn-lg" to={details.ctaTo || '/contact'}>{details.quoteLabel} <Arrow /></Link>
                 {details.catalogRequest && <a className="btn btn-ghost btn-lg" href={catalogHref}>{details.catalogLabel} <Arrow /></a>}
               </div>
             </div>
@@ -125,11 +197,10 @@ export default function ProductDetail() {
       {details.overview && (
         <section className="sec product-overview" aria-labelledby={`product-overview-${slug}`}>
           <div className="wrap">
-            <div className="product-overview-layout">
-              <ProductImageCarousel
-                images={details.overviewImages || [{ src: details.image, alt: details.imageAlt }]}
-                label={details.title}
-              />
+            <div className={`product-overview-layout${overviewImages.length ? '' : ' no-media'}`}>
+              {overviewImages.length > 0 && (
+                <ProductImageCarousel images={overviewImages} label={details.title} />
+              )}
               <div className="product-overview-content">
                 <div className="product-section-heading">
                   {details.overviewEyebrow && <span className="eyebrow">{details.overviewEyebrow}</span>}
@@ -145,7 +216,10 @@ export default function ProductDetail() {
       )}
 
       {details.features && (
-        <section className="sec sec-tint" aria-labelledby={`product-features-${slug}`}>
+        <section
+          className={`sec sec-tint${slug === 'frp-skylight-pyramid' ? ' pyramid-features' : ''}${slug === 'frp-skylight-dome' ? ' dome-features' : ''}`}
+          aria-labelledby={`product-features-${slug}`}
+        >
           <div className="wrap">
             <div className="sec-head">
               <h2 id={`product-features-${slug}`}>{details.featuresHeading}</h2>
@@ -172,17 +246,23 @@ export default function ProductDetail() {
               <h2 id={`product-range-${slug}`}>Product Range - Our Model</h2>
             </div>
             <div className="product-table-wrap">
-              <div className="product-table-title">Product Range &amp; Dimensions</div>
+              <div className="product-table-title">
+                <span>Product Range &amp; Dimensions</span>
+                <div className="product-range-unit-toggle" role="group" aria-label="Height unit">
+                  <button type="button" aria-pressed={heightUnit === 'cm'} onClick={() => setHeightUnit('cm')}>cm</button>
+                  <button type="button" aria-pressed={heightUnit === 'mm'} onClick={() => setHeightUnit('mm')}>mm</button>
+                </div>
+              </div>
               <table className="product-data-table">
                 <thead>
-                  <tr><th>Product Code</th><th>Description</th><th>Height (cm)</th></tr>
+                  <tr><th>Product Code</th><th>Description</th><th>Height ({heightUnit})</th></tr>
                 </thead>
                 <tbody>
                   {details.rangeRows.map((row) => (
                     <tr key={row.code}>
                       <td data-l="Product Code">{row.code}</td>
                       <td data-l="Description">{row.description}</td>
-                      <td data-l="Height (cm)">{row.height}</td>
+                      <td data-l={`Height (${heightUnit})`}>{heightUnit === 'cm' ? row.height : row.heightMm}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -193,19 +273,12 @@ export default function ProductDetail() {
       )}
 
       {details.applications && (
-        <section className="sec" aria-labelledby={`product-applications-${slug}`}>
+        <section className="sec product-applications" aria-labelledby={`product-applications-${slug}`}>
           <div className="wrap">
-            <div className="sec-head">
+            <div className="sec-head product-applications-head">
               <h2 id={`product-applications-${slug}`}>Product Applications</h2>
             </div>
-            <ul className="product-application-grid">
-              {details.applications.map((application, index) => (
-                <li className="card product-application" key={application}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>
-                  <strong>{application}</strong>
-                </li>
-              ))}
-            </ul>
+            <ProductApplicationsCarousel applications={details.applications} />
           </div>
         </section>
       )}
@@ -239,7 +312,7 @@ export default function ProductDetail() {
         <section className="cta product-detail-cta" aria-label="Contact TechnoFibers">
           <div className="wrap cta-in">
             <div className="cta-btns">
-              <Link className="btn btn-white btn-lg" to="/contact">{details.quoteLabel}</Link>
+              <Link className="btn btn-white btn-lg" to={details.ctaTo || '/contact'}>{details.quoteLabel}</Link>
               <a className="btn btn-outline btn-lg" href={`tel:${CONTACT.tel}`}><PhoneIcon /> {CONTACT.phone}</a>
             </div>
           </div>

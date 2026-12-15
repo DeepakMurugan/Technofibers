@@ -1,10 +1,19 @@
 import filter from '../assets/filter.webp'
 import tankhero from '../assets/herotank.png'
 
-import cutaway from '../assets/cutaway.webp'
-import range from '../assets/range.webp'
 import domeDetail from '../assets/d1.png'
 import dome from '../assets/d2.png'
+import domeProduct from '../assets/do1.png'
+import domeInstallation from '../assets/do2.png'
+import dome3 from '../assets/do3.JPG'
+import dome4 from '../assets/do4.png'
+import dome5 from '../assets/do5.jpeg'
+import louverApplication from '../assets/lo.png'
+
+import pyramid from '../assets/pyramid.jpeg'
+import py1 from '../assets/py1.jpeg'
+import py2 from '../assets/py2.jpeg'
+import py3 from '../assets/py3.jpeg'
 import ta1 from '../assets/ta1.jpeg'
 import ta2 from '../assets/ta2.jpeg'
 import ta3 from '../assets/ta3.jpeg'
@@ -48,26 +57,27 @@ export const PRODUCT_PAGE_DETAILS = {
       { title: '7 Available Models', text: 'Different filtration requirements', icon: 'cube' },
     ],
     rangeRows: [
-      { code: '950FH', description: 'Ø 950 mm – High Model with Side Manhole', height: '116' },
-      { code: '950F', description: 'Ø 950 mm – Standard Model', height: '101' },
-      { code: '800FH', description: 'Ø 800 mm – High Model with Side Manhole', height: '110' },
-      { code: '800F', description: 'Ø 800 mm – Standard Model', height: '90' },
-      { code: '650FH', description: 'Ø 650 mm – High Model with Side Manhole', height: '110' },
-      { code: '650F', description: 'Ø 650 mm – Standard Model', height: '75' },
-      { code: '500F', description: 'Ø 500 mm – Standard Model', height: '60' },
+      { code: '950FH', description: 'Ø 950 mm – High Model with Side Manhole', height: '116', heightMm: '1160' },
+      { code: '950F', description: 'Ø 950 mm – Standard Model', height: '101', heightMm: '1010' },
+      { code: '800FH', description: 'Ø 800 mm – High Model with Side Manhole', height: '110', heightMm: '1100' },
+      { code: '800F', description: 'Ø 800 mm – Standard Model', height: '90', heightMm: '900' },
+      { code: '650FH', description: 'Ø 650 mm – High Model with Side Manhole', height: '110', heightMm: '1100' },
+      { code: '650F', description: 'Ø 650 mm – Standard Model', height: '75', heightMm: '750' },
+      { code: '500F', description: 'Ø 500 mm – Standard Model', height: '60', heightMm: '600' },
     ],
     catalogRequest: true,
   },
   'frp-skylight-dome': {
     eyebrow: 'ARCHITECTURAL FRP SOLUTIONS',
-    title: 'FRP Skylight Domes',
+    title: 'FRP Skylight Dome',
     lead: 'Designed to bring natural daylight into residential, commercial and architectural spaces.',
     quoteLabel: 'Request a quote',
     image: dome,
     imageAlt: 'Architectural interior with an FRP skylight dome',
     overviewImages: [
-      { src: dome, alt: 'FRP skylight dome illuminating an interior' },
-      { src: domeDetail, alt: 'Architectural cutaway showing a skylight dome above a staircase' },
+      { src: domeProduct, alt: 'Translucent FRP skylight dome product' },
+      { src: domeInstallation, alt: 'FRP skylight dome installed on a rooftop' },
+      { src: dome5, alt: 'FRP skylight dome installed on a rooftop' },
     ],
     overviewEyebrow: 'PRODUCT DESCRIPTION',
     overviewHeading: 'How Can You Bring More Natural Light into Indoor Spaces?',
@@ -76,7 +86,7 @@ export const PRODUCT_PAGE_DETAILS = {
       'Our translucent fibreglass skylight domes combine natural light transmission, weather resistance and lightweight construction without compromising architectural aesthetics.',
       'Ideal for staircases, courtyards, open-to-sky (OTS) areas and commercial buildings, these skylights can help reduce daytime dependence on artificial lighting and enhance indoor comfort. Available in customised dimensions to suit different architectural requirements.',
     ],
-    featuresHeading: 'Key Product features',
+    featuresHeading: 'Key Product Features',
     features: [
       { title: 'Natural Daylighting', icon: 'sun' },
       { title: 'Weather Resistance', icon: 'shield' },
@@ -85,8 +95,12 @@ export const PRODUCT_PAGE_DETAILS = {
       { title: 'Customised Dimensions', icon: 'ruler' },
       { title: 'Architectural Integration', icon: 'building' },
     ],
-    applications: ['Staircases', 'Courtyards & OTS', 'Commercial Spaces'],
-    specificationsHeading: 'Product Specifications',
+    applications: [
+      { title: 'Staircases', src: dome5, alt: 'FRP skylight dome illuminating a staircase' },
+      { title: 'Courtyards & OTS', src: dome4, alt: 'FRP skylight dome installed on a rooftop' },
+      { title: 'Commercial Spaces', src: dome3, alt: 'Natural light entering through an FRP skylight dome' },
+    ],
+    specificationsHeading: 'FRP Skylight Dome Product Specifications',
     specifications: [
       { parameter: 'Product', details: 'FRP Skylight Dome' },
       { parameter: 'Material', details: 'Fibreglass Reinforced Plastic' },
@@ -100,21 +114,92 @@ export const PRODUCT_PAGE_DETAILS = {
     ],
     bottomContact: true,
   },
+  'frp-louvers': {
+    eyebrow: 'ARCHITECTURAL FRP SOLUTIONS',
+    title: 'FRP Louvers',
+    lead: 'Designed for natural ventilation, sunlight control and modern architectural applications.',
+    quoteLabel: 'Make an Enquiry',
+    ctaTo: '/enquiry',
+    image: louverApplication,
+    imageAlt: 'Architectural cutaway showing FRP louvers on a building',
+    overviewImages: [
+      { src: louverApplication, alt: 'Architectural cutaway showing FRP louvers on a building' },
+      { src: domeProduct, alt: 'Translucent FRP skylight dome product' },
+      { src: domeInstallation, alt: 'FRP skylight dome installed on a rooftop' },
+    ],
+    overviewEyebrow: 'PRODUCT DESCRIPTION',
+    overviewHeading: 'How Can Louvers Improve Ventilation and Privacy?',
+    overview: [
+      'Modern buildings require a balance between natural ventilation, daylight, privacy and indoor comfort. FRP louvers offer a practical architectural solution for managing airflow and direct sunlight.',
+      'Manufactured using fibreglass reinforced plastic, our louvers combine lightweight construction, corrosion resistance and durability for interior and exterior applications.',
+      'Available in horizontal and vertical configurations, FRP louvers complement residential and commercial building designs. Their design helps regulate natural light, improve air circulation and maintain privacy, depending on the louver position and installation.',
+    ],
+    featuresHeading: 'Key Product Features',
+    features: [
+      { title: 'Natural Ventilation', text: 'Helps improve air circulation', icon: 'building' },
+      { title: 'Sunlight Control', text: 'Helps manage direct sunlight', icon: 'sun' },
+      { title: 'Privacy', text: 'Designed to support privacy', icon: 'shield' },
+      { title: 'FRP Construction', text: 'Lightweight and corrosion resistant', icon: 'feather' },
+      { title: 'Flexible Configurations', text: 'Available in horizontal and vertical designs', icon: 'building' },
+    ],
+    applications: [
+      { title: 'Residential Buildings', src: louverApplication, alt: 'Architectural cutaway showing louvers on a residential building' },
+      { title: 'Commercial Buildings', src: domeProduct, alt: 'Translucent FRP skylight dome product' },
+      { title: 'Window & Architectural Façades', src: domeInstallation, alt: 'FRP skylight dome installed on a rooftop' },
+    ],
+    specificationsHeading: 'FRP Louvers - Product Specifications',
+    specifications: [
+      { parameter: 'Product', details: 'FRP Louvers' },
+      { parameter: 'Material', details: 'Fibreglass Reinforced Plastic' },
+      { parameter: 'Configurations', details: 'Horizontal and vertical' },
+      { parameter: 'Functions', details: 'Ventilation, sunlight control and privacy' },
+      { parameter: 'Applications', details: 'Residential and commercial buildings' },
+    ],
+    bottomContact: true,
+    metaTitle: 'FRP Louvers Manufacturer in India | TechnoFibers',
+    metaDescription: 'Explore FRP louvers for natural ventilation, sunlight control and privacy in residential and commercial buildings. Horizontal and vertical designs.',
+  },
   'frp-skylight-pyramid': {
     eyebrow: 'ARCHITECTURAL DAYLIGHTING SOLUTIONS',
     title: 'FRP Skylight Pyramids',
     lead: 'Designed to transform roof openings into natural daylight sources for modern architectural spaces.',
-    quoteLabel: 'Request a quote',
+    quoteLabel: 'Make an Enquiry',
+    ctaTo: '/enquiry',
     image: domeDetail,
     imageAlt: 'Architectural cutaway with a skylight installed in a roof opening',
     overviewImages: [
-      { src: domeDetail, alt: 'Skylight bringing natural daylight into a home' },
+      { src: pyramid, alt: 'Pyramid skylight bringing daylight into a home' },
+      { src: py1, alt: 'FRP skylight installed above a staircase' },
+      { src: py2, alt: 'Translucent skylight viewed from below' },
+      { src: py3, alt: 'FRP skylight installed on a rooftop' },
     ],
-    overviewEyebrow: 'DAYLIGHTING SOLUTIONS',
-    overviewHeading: 'FRP Skylight Pyramid Overview',
+    overviewEyebrow: 'PRODUCT DESCRIPTION',
+    overviewHeading: 'How Can Skylights Improve Natural Lighting?',
     overview: [
-      'FRP skylight pyramids are designed to introduce natural daylight through roof openings and brighten interior spaces.',
-      'Their lightweight fibreglass construction can be adapted to suit different architectural requirements.',
+      'FRP skylight pyramids provide an effective roofing solution for spaces with limited natural light. Their translucent, single-piece fibreglass design allows daylight to enter while protecting roof openings from external weather conditions.',
+      'Ideal for courtyards, atriums, staircases and open-to-sky (OTS) areas, our pyramid skylights create brighter interiors and help reduce dependence on artificial lighting during the day.',
     ],
+    featuresHeading: 'Key Product Features',
+    features: [
+      { title: 'Natural Light Distribution', icon: 'sun' },
+      { title: 'Single-Piece Construction', icon: 'stack' },
+      { title: 'Weather Resistance', icon: 'shield' },
+      { title: 'Lightweight Structure', icon: 'feather' },
+      { title: 'Customised Dimensions', icon: 'ruler' },
+      { title: 'Architectural Flexibility', icon: 'building' },
+    ],
+    applications: [
+      { title: 'Residential Courtyards', src: pyramid, alt: 'Architectural cutaway showing a pyramid skylight above a home' },
+      { title: 'Commercial Spaces', src: py1, alt: 'FRP skylight installed above a staircase' },
+      { title: 'Atriums & OTS', src: py3, alt: 'FRP skylight installed on a rooftop' },
+    ],
+    specificationsHeading: 'FRP Skylight Pyramid - Product Specifications',
+    specifications: [
+      { parameter: 'Product', details: 'FRP Skylight Pyramid' },
+      { parameter: 'Design', details: 'Translucent, single-piece fibreglass' },
+      { parameter: 'Function', details: 'Natural daylighting and roof-opening protection' },
+      { parameter: 'Applications', details: 'Courtyards, atriums, staircases and OTS areas' },
+    ],
+    bottomContact: true,
   },
 }

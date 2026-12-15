@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
+import Media from './pages/Media.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 
 function ScrollToTop() {
@@ -32,8 +33,10 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/enquiry" element={<Contact />} />
+          <Route path="/media" element={<Media />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
-          {/* Pages not designed yet: products, media, downloads, blog, etc. */}
+          {/* Pages not designed yet: products, downloads, blog, etc. */}
           <Route path="*" element={<ComingSoon />} />
         </Routes>
       </main>
