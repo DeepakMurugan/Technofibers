@@ -1,9 +1,16 @@
 import filter from '../assets/filter.webp'
+import tankhero from '../assets/herotank.png'
+
 import cutaway from '../assets/cutaway.webp'
 import range from '../assets/range.webp'
 import domeDetail from '../assets/d1.png'
 import dome from '../assets/d2.png'
-import pyramid from '../assets/pyramid.jpeg'
+import ta1 from '../assets/ta1.jpeg'
+import ta2 from '../assets/ta2.jpeg'
+import ta3 from '../assets/ta3.jpeg'
+
+
+
 
 export const PRODUCT_PAGE_DETAILS = {
   'frp-sand-filter-tanks': {
@@ -12,12 +19,17 @@ export const PRODUCT_PAGE_DETAILS = {
     lead: 'Engineered for durability, corrosion resistance and reliable swimming pool filtration.',
     quoteLabel: 'REQUEST A QUOTE',
     catalogLabel: 'REQUEST CATALOG',
-    image: filter,
+    image: tankhero,
     imageAlt: 'Blue hand-laminated FRP swimming pool sand filter tank',
     overviewImages: [
-      { src: filter, alt: 'Blue hand-laminated FRP swimming pool sand filter tank' },
-      { src: cutaway, alt: 'Cutaway diagram showing the sand filtration process inside an FRP tank' },
-      { src: range, alt: 'Range of FRP sand filter tanks in different sizes' },
+      { src: ta1, alt: 'Blue hand-laminated FRP swimming pool sand filter tank' },
+      { src: ta2, alt: 'Cutaway diagram showing the sand filtration process inside an FRP tank' },
+      { src: ta3, alt: 'Range of FRP sand filter tanks in different sizes' },
+      { src: filter, alt: 'Range of FRP sand filter tanks in different sizes' },
+
+    
+    
+    
     ],
     overviewHeading: 'Product Overview',
     overview: [
@@ -93,7 +105,16 @@ export const PRODUCT_PAGE_DETAILS = {
     title: 'FRP Skylight Pyramids',
     lead: 'Designed to transform roof openings into natural daylight sources for modern architectural spaces.',
     quoteLabel: 'Request a quote',
-    image: pyramid,
-    imageAlt: 'FRP skylight pyramid bringing daylight through a roof opening',
+    image: domeDetail,
+    imageAlt: 'Architectural cutaway with a skylight installed in a roof opening',
+    overviewImages: [
+      { src: domeDetail, alt: 'Skylight bringing natural daylight into a home' },
+    ],
+    overviewEyebrow: 'DAYLIGHTING SOLUTIONS',
+    overviewHeading: 'FRP Skylight Pyramid Overview',
+    overview: [
+      'FRP skylight pyramids are designed to introduce natural daylight through roof openings and brighten interior spaces.',
+      'Their lightweight fibreglass construction can be adapted to suit different architectural requirements.',
+    ],
   },
 }
