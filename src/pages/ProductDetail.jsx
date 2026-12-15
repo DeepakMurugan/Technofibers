@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Arrow, FeatureIcon, PhoneIcon } from '../components/Icons.jsx'
+import { Arrow, FeatureIcon } from '../components/Icons.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import { CONTACT, PRODUCTS } from '../data/site.js'
 import { PRODUCT_PAGE_DETAILS } from '../data/productPages.js'
@@ -308,16 +308,18 @@ export default function ProductDetail() {
         </section>
       )}
 
-      {details.bottomContact && (
-        <section className="cta product-detail-cta" aria-label="Contact TechnoFibers">
-          <div className="wrap cta-in">
-            <div className="cta-btns">
-              <Link className="btn btn-white btn-lg" to={details.ctaTo || '/contact'}>{details.quoteLabel}</Link>
-              <a className="btn btn-outline btn-lg" href={`tel:${CONTACT.tel}`}><PhoneIcon /> {CONTACT.phone}</a>
-            </div>
+      <section className="cta product-detail-cta" aria-labelledby={`product-enquiry-${slug}`}>
+        <div className="wrap cta-in">
+          <div className="product-detail-cta-copy">
+            <h2 id={`product-enquiry-${slug}`}>Business Enquiry</h2>
+            <p>Have a project in mind? Request a quote and we will help you pick the right product.</p>
           </div>
-        </section>
-      )}
+          <div className="cta-btns">
+            <Link className="btn btn-white btn-lg" to={details.ctaTo || '/contact'}>Request a Quote <Arrow /></Link>
+            <Link className="btn btn-outline btn-lg" to="/contact">Contact Us</Link>
+          </div>
+        </div>
+      </section>
     </>
   )
 }

@@ -112,7 +112,6 @@ export const PRODUCT_PAGE_DETAILS = {
       { parameter: 'Application', details: 'Residential & Commercial' },
       { parameter: 'Country of Origin', details: 'India' },
     ],
-    bottomContact: true,
   },
   'frp-louvers': {
     eyebrow: 'ARCHITECTURAL FRP SOLUTIONS',
@@ -155,7 +154,6 @@ export const PRODUCT_PAGE_DETAILS = {
       { parameter: 'Functions', details: 'Ventilation, sunlight control and privacy' },
       { parameter: 'Applications', details: 'Residential and commercial buildings' },
     ],
-    bottomContact: true,
     metaTitle: 'FRP Louvers Manufacturer in India | TechnoFibers',
     metaDescription: 'Explore FRP louvers for natural ventilation, sunlight control and privacy in residential and commercial buildings. Horizontal and vertical designs.',
   },
@@ -200,6 +198,5 @@ export const PRODUCT_PAGE_DETAILS = {
       { parameter: 'Function', details: 'Natural daylighting and roof-opening protection' },
       { parameter: 'Applications', details: 'Courtyards, atriums, staircases and OTS areas' },
     ],
-    bottomContact: true,
   },
 }
