@@ -2,11 +2,11 @@ import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { Arrow } from '../components/Icons.jsx'
 import ClientLogos from '../components/ClientLogos.jsx'
-import aboutHero from '../assets/about.png'
 import logo from '../assets/logo.png'
 import teamFounder from '../assets/team1.jpeg'
 import teamManager from '../assets/team2.jpeg'
 import LocationSection from '../components/LocationSection.jsx'
+import PageHero from '../components/PageHero.jsx'
 
 const PROFILE = [
   'Based in Auroville, India, TechnoFibers is an established Fibreglass Reinforced Plastic (FRP) manufacturer and exporter with over  25 years of manufacturing experience.',
@@ -23,15 +23,7 @@ const LEADERSHIP = [
 export default function About() {
   return (
     <>
-      <section className="about-hero">
-        <img className="about-hero-image" src={aboutHero} alt="" aria-hidden="true" />
-        <div className="wrap about-hero-content">
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link to="/">Home</Link> <span>/</span> <b>About / Technofibers</b>
-          </nav>
-          <h1>About - Technofibers</h1>
-        </div>
-      </section>
+      <PageHero crumb="About / Technofibers" eyebrow="About us" title="About - Technofibers" />
 
       <section className="sec about-profile" aria-labelledby="about-company-profile">
         <div className="wrap about-profile-layout">
