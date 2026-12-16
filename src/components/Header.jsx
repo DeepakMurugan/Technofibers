@@ -84,31 +84,14 @@ export default function Header() {
                 {item.children ? (
                   <>
                     <div className="row">
-                      <NavLink
-                        to={item.to}
-                        end={item.to === '/'}
-                        className={({ isActive }) => {
-                          const childIsActive = item.children.some((child) =>
-                            pathname === child.to || pathname.startsWith(`${child.to}/`)
-                          )
-                          const sectionIsActive = item.to.includes('#') &&
-                            pathname === item.to.split('#')[0] &&
-                            hash === `#${item.to.split('#')[1]}`
-                          const routeIsActive = !item.to.includes('#') && item.to !== '/' && isActive
-                          return `navlink${(routeIsActive || sectionIsActive || childIsActive) ? ' active' : ''}`
-                        }}
-                        onClick={(event) => {
-                          setSub(null)
-                          setOpen(false)
-                          dismissSubmenu(item.label, event)
-                        }}
-                      >
-                        {item.label}
-                      </NavLink>
                       <button
-                        className="chev"
-                        aria-label={`Toggle ${item.label} menu`}
+                        type="button"
+                        className={`navlink nav-trigger${item.children.some((child) =>
+                          pathname === child.to || pathname.startsWith(`${child.to}/`)
+                        ) ? ' active' : ''}`}
+                        aria-haspopup="true"
                         aria-expanded={sub === item.label}
+                        aria-controls={`nav-sub-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                         onClick={(event) => {
                           if (sub === item.label) {
                             setSub(null)
@@ -120,10 +103,11 @@ export default function Header() {
                           }
                         }}
                       >
-                        <Chevron />
+                        {item.label}
+                        <span className="chev" aria-hidden="true"><Chevron /></span>
                       </button>
                     </div>
-                    <ul className="sub">
+                    <ul id={`nav-sub-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="sub">
                       {item.children.map((c) => (
                         <li key={c.to}>
                           <NavLink

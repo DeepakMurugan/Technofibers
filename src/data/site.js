@@ -31,12 +31,12 @@ productMenuItems.splice(1, 0, { ...pyramidMenuItem, label: 'FRP Skylight Pyramid
 export const NAV = [
   { label: 'Home', to: '/' },
   { label: 'About us', to: '/about' },
-  { label: 'Products', to: '/#products', children: productMenuItems },
+  { label: 'Products', children: productMenuItems },
   { label: 'Media', to: '/media' },
-  { label: 'International', to: '/#international', children: [{ label: 'Italy', to: '/international/italy' }] },
+  { label: 'International', children: [{ label: 'Italy', to: '/international/italy' }] },
   // { label: 'Downloads', to: '/downloads' },
   // { label: 'Blog', to: '/blog' },
-  { label: 'Reach us', to: '/', children: [{ label: 'Contact us', to: '/contact' }, { label: 'Enquiry', to: '/enquiry' }] },
+  { label: 'Reach us', children: [{ label: 'Contact us', to: '/contact' }, { label: 'Enquiry', to: '/enquiry' }] },
 ]
 
 export const MODELS = ['F-500', 'F-650', 'F-800', 'F-950', 'FH-650', 'FH-800', 'FH-950']

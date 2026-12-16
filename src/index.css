@@ -57,6 +57,8 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 .navlink{white-space:nowrap;display:block;padding:.55rem .7rem;font-size:.9rem;font-weight:500;color:var(--navy);border-radius:8px;text-transform:uppercase;transition:color .2s,background .2s}
 .navlink:hover{color:var(--blue2);background:var(--tint)}
 .navlink.active{color:var(--blue2);font-weight:600}
+.nav-trigger{width:100%;display:flex;align-items:center;justify-content:space-between;gap:4px;border:0;background:transparent;text-align:left;cursor:pointer}
+.nav-trigger .chev{flex:none;margin:0;padding:0 0 0 4px}
 .chev{border:0;background:none;color:var(--soft);padding:4px 6px 4px 0;margin-left:-6px;display:grid;place-items:center;transition:transform .2s}
 .sub{position:absolute;top:100%;left:0;min-width:270px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:8px;opacity:0;visibility:hidden;transform:translateY(8px);transition:.2s}
 .has-sub:hover .sub,.has-sub:focus-within .sub,.has-sub.sub-open:not(.sub-dismissed) .sub{opacity:1;visibility:visible;transform:none}
@@ -124,7 +126,7 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
 .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;box-shadow:var(--shadow)}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(22,115,230,.6);animation:pulse 2s infinite}
-.c1{right:10%;top:7%}.c2{left:-13%;top:26%}.c3{left:11%;top:68.5%}
+.c1{right:1%;top:10%}.c2{left:-5%;top:30%}.c3{left:11%;top:68.5%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(22,115,230,0)}100%{box-shadow:0 0 0 0 rgba(22,115,230,0)}}
 .waves{position:absolute;left:0;right:0;bottom:-1px;height:clamp(60px,9vw,120px);z-index:0;line-height:0}
