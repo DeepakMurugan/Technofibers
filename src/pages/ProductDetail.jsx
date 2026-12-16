@@ -217,7 +217,7 @@ export default function ProductDetail() {
 
       {details.features && (
         <section
-          className={`sec sec-tint${slug === 'frp-skylight-pyramid' ? ' pyramid-features' : ''}${slug === 'frp-skylight-dome' ? ' dome-features' : ''}`}
+          className={`sec sec-tint${slug === 'frp-skylight-pyramid' ? ' pyramid-features' : ''}${slug === 'frp-skylight-dome' ? ' dome-features' : ''}${slug === 'frp-louvers' ? ' louver-features' : ''}`}
           aria-labelledby={`product-features-${slug}`}
         >
           <div className="wrap">
@@ -292,13 +292,13 @@ export default function ProductDetail() {
             <div className="product-table-wrap">
               <table className="product-data-table">
                 <thead>
-                  <tr><th>Parameter</th><th>Details</th></tr>
+                  <tr><th>Parameter</th><th>Specification</th></tr>
                 </thead>
                 <tbody>
                   {details.specifications.map((specification) => (
                     <tr key={specification.parameter}>
                       <td data-l="Parameter">{specification.parameter}</td>
-                      <td data-l="Details">{specification.details}</td>
+                      <td data-l="Specification">{specification.details}</td>
                     </tr>
                   ))}
                 </tbody>
