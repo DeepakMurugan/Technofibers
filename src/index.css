@@ -126,7 +126,7 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 @keyframes spin{to{transform:rotate(360deg)}}
 .chip{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem .75rem;font-size:.78rem;font-weight:700;box-shadow:var(--shadow)}
 .chip i{width:10px;height:10px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 0 rgba(22,115,230,.6);animation:pulse 2s infinite}
-.c1{right:1%;top:10%}.c2{left:-5%;top:30%}.c3{left:11%;top:68.5%}
+.c1{right:1%;top:14%}.c2{left:-5%;top:30%}.c3{left:14%;top:68.5%}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(22,115,230,0)}100%{box-shadow:0 0 0 0 rgba(22,115,230,0)}}
 .waves{position:absolute;left:0;right:0;bottom:-1px;height:clamp(60px,9vw,120px);z-index:0;line-height:0}
