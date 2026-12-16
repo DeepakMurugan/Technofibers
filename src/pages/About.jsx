@@ -4,6 +4,8 @@ import { Arrow } from '../components/Icons.jsx'
 import ClientLogos from '../components/ClientLogos.jsx'
 import aboutHero from '../assets/about.png'
 import logo from '../assets/logo.png'
+import teamFounder from '../assets/team1.jpeg'
+import teamManager from '../assets/team2.jpeg'
 import LocationSection from '../components/LocationSection.jsx'
 
 const PROFILE = [
@@ -11,6 +13,11 @@ const PROFILE = [
   'Our expertise spans hand-laminated fibreglass swimming pool filtration tanks, FRP skylight domes, pyramids, louvers and customised composite products for residential, commercial and architectural applications.',
   'With a strong foundation in skilled craftsmanship and manufacturing expertise, we develop products that combine functionality, durability and design flexibility. Our approach focuses on understanding customer requirements and delivering reliable, application-specific solutions.',
   'Serving domestic and international customers, TechnoFibers continues to focus on consistent manufacturing quality, product development and long-term business relationships.',
+]
+
+const LEADERSHIP = [
+  { name: 'ANBAZHAGAN A', role: 'Founder and CEO', image: teamFounder },
+  { name: 'JAGANNATH A', role: 'Operation Manager', image: teamManager },
 ]
 
 export default function About() {
@@ -38,6 +45,23 @@ export default function About() {
             <Reveal className="about-profile-copy" delay={100}>
               {PROFILE.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="sec about-team" aria-labelledby="about-team-heading">
+        <div className="wrap">
+          <Reveal className="sec-head about-team-heading">
+            <h2 id="about-team-heading">The People Behind TechnoFibers</h2>
+          </Reveal>
+          <div className="about-team-grid">
+            {LEADERSHIP.map((person, index) => (
+              <Reveal as="article" className="about-team-card" key={person.name} delay={index * 100}>
+                <img className="about-team-photo" src={person.image} alt={`${person.name}, ${person.role}`} loading="lazy" />
+                <h3>{person.name}</h3>
+                <p>{person.role}</p>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
