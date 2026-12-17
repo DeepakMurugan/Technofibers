@@ -5,6 +5,7 @@ import ClientLogos from '../components/ClientLogos.jsx'
 import logo from '../assets/logo.png'
 import teamFounder from '../assets/team1.jpeg'
 import teamManager from '../assets/team2.jpeg'
+import teamAdmin from '../assets/team3.jpeg'
 import LocationSection from '../components/LocationSection.jsx'
 import PageHero from '../components/PageHero.jsx'
 
@@ -16,7 +17,9 @@ const PROFILE = [
 ]
 
 const LEADERSHIP = [
-  { name: 'ANBAZHAGAN A', role: 'Founder and CEO', image: teamFounder },
+  { name: 'ANBAZHAGAN A', role: 'Founder ', image: teamFounder },
+    { name: 'RAHUL AMMA', role: 'Admin Head', image: teamAdmin },
+
   { name: 'JAGANNATH A', role: 'Operation Manager', image: teamManager },
 ]
 

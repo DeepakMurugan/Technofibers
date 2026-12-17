@@ -304,7 +304,7 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 .about-team-heading{max-width:none;margin-bottom:clamp(20px,3vw,32px);text-align:left}
 .about-team-heading h2{max-width:32ch}
 .about-team-heading h2::after{margin-right:auto;margin-left:0}
-.about-team-grid{display:grid;max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,20px);margin-inline:auto}
+.about-team-grid{display:grid;max-width:1100px;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,20px);margin-inline:auto}
 .about-team-card{display:flex;aspect-ratio:1;flex-direction:column;align-items:center;justify-content:center;padding:clamp(10px,1.4vw,16px);border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 16px 36px -28px rgba(11,42,91,.28);text-align:center}
 .about-team-photo{display:block;width:clamp(148px,16vw,184px);height:clamp(148px,16vw,184px);object-fit:cover;object-position:center 25%;margin-bottom:12px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #D7E4F3,0 12px 24px -16px rgba(11,42,91,.38)}
 .about-team-card:first-child .about-team-photo{object-position:45% 25%}
@@ -615,6 +615,7 @@ textarea{resize:vertical}
   .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(230px,auto)}
   .pcard.feat{grid-column:1;grid-row:span 2}
   .product-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .about-team-grid{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr))}
   .services-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .vgrid{grid-template-columns:repeat(2,1fr)}
   .ftr-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
