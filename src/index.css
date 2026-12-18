@@ -294,8 +294,8 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 .about-profile{background:linear-gradient(180deg,#fff,#F7FAFF)}
 .about-profile .wrap{max-width:1120px}
 .about-profile-layout{display:grid;grid-template-columns:minmax(180px,.38fr) minmax(0,1.62fr);align-items:center;gap:clamp(28px,5vw,64px)}
-.about-profile-brand{display:grid;min-height:220px;place-items:center;padding:24px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(circle at 50% 42%,#fff 0,var(--tint) 100%);box-shadow:0 16px 36px -28px rgba(11,42,91,.38)}
-.about-profile-brand img{display:block;width:min(100%,160px);height:auto;object-fit:contain}
+.about-profile-brand{display:grid;min-height:0;place-items:center;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.about-profile-brand img{display:block;width:clamp(140px,18vw,200px);max-width:100%;height:auto;object-fit:contain}
 .about-profile-content{min-width:0;padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 16px 36px -28px rgba(11,42,91,.24)}
 .about-profile-heading{max-width:840px;margin-bottom:clamp(18px,3vw,30px)}
 .about-profile-copy{display:grid;max-width:80ch;gap:14px}
@@ -643,7 +643,8 @@ textarea{resize:vertical}
   .hero-copy p{margin-inline:auto}
   .hero-btns{justify-content:center}
   .about-profile-layout{grid-template-columns:1fr;gap:24px}
-  .about-profile-brand{width:min(100%,220px);min-height:0;aspect-ratio:1;margin-inline:auto}
+  .about-profile-brand{width:100%;min-height:0;aspect-ratio:auto;margin-inline:0;padding:0}
+  .about-profile-brand img{width:min(180px,45vw)}
   .location-section-grid{grid-template-columns:1fr;gap:20px}
   .sec{padding-block:clamp(20px,4vw,32px)}
   .sec.services-section{padding-block:20px}
@@ -665,7 +666,7 @@ textarea{resize:vertical}
 @media (max-width:640px){
   .wrap{width:min(1180px,100% - 32px)}
   .about-profile-layout{gap:20px}
-  .about-profile-brand{width:min(100%,180px);padding:20px}
+  .about-profile-brand img{width:min(160px,45vw)}
   .about-profile-copy{gap:12px}
   .about-team-grid{grid-template-columns:1fr;max-width:480px}
   .about-team-card{padding:12px}

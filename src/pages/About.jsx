@@ -8,6 +8,8 @@ import teamManager from '../assets/team2.jpeg'
 import teamAdmin from '../assets/team3.jpeg'
 import LocationSection from '../components/LocationSection.jsx'
 import PageHero from '../components/PageHero.jsx'
+import globalMap from '../assets/map.jpeg'
+
 
 const PROFILE = [
   'Based in Auroville, India, TechnoFibers is an established Fibreglass Reinforced Plastic (FRP) manufacturer and exporter with over  25 years of manufacturing experience.',
@@ -64,6 +66,20 @@ export default function About() {
       <ClientLogos />
 
       <LocationSection />
+
+
+           <section className="global-reach" id="international" aria-labelledby="global-reach-title">
+              <div className="wrap">
+                <Reveal className="global-reach-heading">
+                  <span className="eyebrow">International client network</span>
+                  <h2 id="global-reach-title">Our Global Reach</h2>
+                  <p>From our base in Auroville, India, we serve customers across India and international markets.</p>
+                </Reveal>
+                <Reveal className="global-reach-map" delay={100}>
+                  <img src={globalMap} alt="World map illustration showing a connection between India and Italy" loading="lazy" />
+                </Reveal>
+              </div>
+            </section>
 
       <section className="cta about-enquiry" aria-labelledby="about-business-enquiry">
         <div className="wrap cta-in">
