@@ -7,13 +7,23 @@ import domeProduct from '../assets/do1.png'
 import domeInstallation from '../assets/do2.png'
 import dome3 from '../assets/do3.JPG'
 import dome4 from '../assets/do4.png'
-import dome5 from '../assets/do5.jpeg'
+import dome5 from '../assets/doms.jpeg'
 import louverApplication from '../assets/lo.png'
+import lo1 from '../assets/lt1.jpg'
+import lo2 from '../assets/lt2.jpg'
+import lo3 from '../assets/lt3.jpg'
+import lo4 from '../assets/lt4.png'
+import lo5 from '../assets/lt5.png'
+
+
 
 import pyramid from '../assets/pyramid.jpeg'
-import py1 from '../assets/py1.jpeg'
-import py2 from '../assets/py2.jpeg'
-import py3 from '../assets/py3.jpeg'
+import py1 from '../assets/pyr1.png'
+import py2 from '../assets/pyr2.jpg'
+import py3 from '../assets/pyr3.jpg'
+import py4 from '../assets/pyr4.jpg'
+import py5 from '../assets/pyr5.jpg'
+import py6 from '../assets/pyr6.png'
 import ta1 from '../assets/ta1.jpeg'
 import ta2 from '../assets/ta2.jpeg'
 import ta3 from '../assets/ta3.jpeg'
@@ -97,8 +107,8 @@ export const PRODUCT_PAGE_DETAILS = {
     ],
     applications: [
       { title: 'Staircases', src: dome5, alt: 'FRP skylight dome illuminating a staircase' },
-      { title: 'Courtyards & OTS', src: dome4, alt: 'FRP skylight dome installed on a rooftop' },
-      { title: 'Commercial Spaces', src: dome3, alt: 'Natural light entering through an FRP skylight dome' },
+      { title: 'Courtyards & OTS', src: dome3, alt: 'FRP skylight dome installed on a rooftop' },
+      { title: 'Commercial Spaces', src: dome4, alt: 'Natural light entering through an FRP skylight dome' },
     ],
     specificationsHeading: 'FRP Skylight Dome Product Specifications',
     specifications: [
@@ -122,9 +132,9 @@ export const PRODUCT_PAGE_DETAILS = {
     image: louverApplication,
     imageAlt: 'Architectural cutaway showing FRP louvers on a building',
     overviewImages: [
-      { src: louverApplication, alt: 'Architectural cutaway showing FRP louvers on a building' },
-      { src: domeProduct, alt: 'Translucent FRP skylight dome product' },
-      { src: domeInstallation, alt: 'FRP skylight dome installed on a rooftop' },
+      { src: lo1, alt: 'Architectural cutaway showing FRP louvers on a building' },
+      { src: lo2, alt: 'Translucent FRP skylight dome product' },
+      { src: lo3, alt: 'FRP skylight dome installed on a rooftop' },
     ],
     overviewEyebrow: 'PRODUCT DESCRIPTION',
     overviewHeading: 'How Can Louvers Improve Ventilation and Privacy?',
@@ -143,9 +153,9 @@ export const PRODUCT_PAGE_DETAILS = {
       { title: 'Architectural Integration', text: 'Modern façade designs', icon: 'building' },
     ],
     applications: [
-      { title: 'Residential Buildings', src: louverApplication, alt: 'Architectural cutaway showing louvers on a residential building' },
-      { title: 'Commercial Buildings', src: domeProduct, alt: 'Translucent FRP skylight dome product' },
-      { title: 'Window & Architectural Façades', src: domeInstallation, alt: 'FRP skylight dome installed on a rooftop' },
+      { title: 'Residential Buildings', src: lo3, alt: 'Architectural cutaway showing louvers on a residential building' },
+      { title: 'Commercial Buildings', src: lo4, alt: 'Translucent FRP skylight dome product' },
+      { title: 'Window & Architectural Façades', src: lo5, alt: 'FRP skylight dome installed on a rooftop' },
     ],
     specificationsHeading: 'FRP Louvers - Product Specifications',
     specifications: [
@@ -178,6 +188,13 @@ export const PRODUCT_PAGE_DETAILS = {
       { src: py1, alt: 'FRP skylight installed above a staircase' },
       { src: py2, alt: 'Translucent skylight viewed from below' },
       { src: py3, alt: 'FRP skylight installed on a rooftop' },
+     { src: py4, alt: 'FRP skylight installed above a staircase' },
+      { src: py5, alt: 'Translucent skylight viewed from below' },
+      { src: py6, alt: 'FRP skylight installed on a rooftop' },
+   
+   
+   
+   
     ],
     overviewEyebrow: 'PRODUCT DESCRIPTION',
     overviewHeading: 'How Can Skylights Improve Natural Lighting?',
@@ -195,9 +212,9 @@ export const PRODUCT_PAGE_DETAILS = {
       { title: 'Architectural Flexibility', icon: 'building' },
     ],
     applications: [
-      { title: 'Residential Courtyards', src: pyramid, alt: 'Architectural cutaway showing a pyramid skylight above a home' },
-      { title: 'Commercial Spaces', src: py1, alt: 'FRP skylight installed above a staircase' },
-      { title: 'Atriums & OTS', src: py3, alt: 'FRP skylight installed on a rooftop' },
+      { title: 'Residential Courtyards', src: py3, alt: 'Architectural cutaway showing a pyramid skylight above a home' },
+      { title: 'Commercial Spaces', src: py5, alt: 'FRP skylight installed above a staircase' },
+      { title: 'Atriums & OTS', src: py4, alt: 'FRP skylight installed on a rooftop' },
     ],
     specificationsHeading: 'FRP Skylight Pyramid - Product Specifications',
     specifications: [
