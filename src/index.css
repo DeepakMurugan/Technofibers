@@ -152,6 +152,8 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 .phero h1::after{content:'';display:block;width:48px;height:4px;margin-top:14px;border-radius:4px;background:var(--blue2)}
 .phero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,4vw,48px)}
 .phero-copy,.phero-aside{min-width:0}
+.contact-hero-media{display:grid;min-width:0;place-items:center}
+.contact-hero-media img{display:block;width:100%;max-height:clamp(240px,38vw,460px);object-fit:contain}
 .enquiry-form-card{padding:clamp(18px,2.4vw,28px)}
 .enquiry-form-card h2{margin-bottom:1rem}
 .enquiry-form-card .fgrid{gap:12px;margin-bottom:16px}
@@ -642,8 +644,8 @@ textarea{resize:vertical}
 }
 @media (max-width:860px){
   .hero-in,.split{grid-template-columns:1fr}
-  .phero-grid{grid-template-columns:1fr;gap:20px}
-  .phero-contact{min-height:calc(100vh - var(--hdr));padding-block:20px 60px}
+  .phero-grid{grid-template-columns:1fr;gap:16px}
+  .phero-contact{min-height:calc(100vh - var(--hdr));padding-block:16px 40px}
   .product-detail-hero{padding-block:26px 56px}
   .product-detail-hero-grid{grid-template-columns:minmax(0,1fr);min-height:0}
   .product-detail-hero-media{width:min(100%,480px);max-width:480px;justify-self:center;order:-1}
@@ -692,7 +694,14 @@ textarea{resize:vertical}
   .product-detail-hero-grid{grid-template-columns:minmax(0,1fr);gap:14px;min-height:0}
   .product-detail-hero-media{width:min(100%,380px);max-width:380px;justify-self:center;order:-1}
   .location-section{padding-block:26px}
-  .phero-contact{padding-block:18px 54px}
+  .phero-contact{padding-block:10px 30px}
+  .phero-contact .crumbs{margin-bottom:8px}
+  .phero-contact .eyebrow{margin-bottom:.45rem}
+  .phero-contact p{margin-block:.65rem}
+  .phero-grid{gap:12px}
+  .enquiry-form-card{padding:14px}
+  .enquiry-form-card h2{margin-bottom:.65rem}
+  .enquiry-form-card .fgrid{gap:10px;margin-bottom:12px}
   .location-section-country{margin-bottom:16px}
   .global-reach{padding-block:26px}
   .global-reach-map{padding:8px;border-radius:12px}

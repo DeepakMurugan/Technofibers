@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal.jsx'
 import LocationSection from '../components/LocationSection.jsx'
 import { PhoneBig, MailIcon, GlobeIcon, Arrow } from '../components/Icons.jsx'
 import { CONTACT, PRODUCTS } from '../data/site.js'
+import contactImage from '../assets/conus.png'
 
 function EnquiryForm() {
   const [f, setF] = useState({ name: '', phone: '', email: '', product: '', message: '' })
@@ -54,7 +55,7 @@ export default function Contact() {
         eyebrow={hasQuoteForm ? 'Product Enquiry' : 'Reach us'}
         title={isEnquiry ? 'Business Enquiry' : isQuoteRequest ? 'Request a Quote' : 'Contact us'}
         text={hasQuoteForm ? 'Tell us about your product or project, and our team will get back to you.' : 'Questions about a product, a model or a repair job? Call, email or send us a message.'}
-        rightContent={hasQuoteForm ? <EnquiryForm /> : null}
+        rightContent={hasQuoteForm ? <EnquiryForm /> : <div className="contact-hero-media"><img src={contactImage} alt="Technofibers FRP products ready for delivery" /></div>}
         className="phero-contact"
       />
 
@@ -70,10 +71,10 @@ export default function Contact() {
                 <span className="ci"><MailIcon /></span>
                 <span><small>Email</small><strong>{CONTACT.email}</strong></span>
               </Reveal>
-              <Reveal as="a" className="card ccard" href={`https://${CONTACT.web}`} target="_blank" rel="noreferrer" delay={180}>
+              {/* <Reveal as="a" className="card ccard" href={`https://${CONTACT.web}`} target="_blank" rel="noreferrer" delay={180}>
                 <span className="ci"><GlobeIcon /></span>
                 <span><small>Website</small><strong>{CONTACT.web}</strong></span>
-              </Reveal>
+              </Reveal> */}
             </div>
           </div>
         </section>
