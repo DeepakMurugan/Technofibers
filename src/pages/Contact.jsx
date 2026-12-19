@@ -44,19 +44,21 @@ function EnquiryForm() {
 export default function Contact() {
   const { pathname } = useLocation()
   const isEnquiry = pathname === '/enquiry'
+  const isQuoteRequest = pathname === '/request-a-quote'
+  const hasQuoteForm = isEnquiry || isQuoteRequest
 
   return (
     <>
       <PageHero
-        crumb={isEnquiry ? 'Enquiry' : 'Contact us'}
-        eyebrow={isEnquiry ? 'Product Enquiry' : 'Reach us'}
-        title={isEnquiry ? 'Business Enquiry' : 'Contact us'}
-        text={isEnquiry ? 'Tell us about your product or project, and our team will get back to you.' : 'Questions about a product, a model or a repair job? Call, email or send us a message.'}
-        rightContent={isEnquiry ? <EnquiryForm /> : null}
+        crumb={isEnquiry ? 'Enquiry' : isQuoteRequest ? 'Request A Quote' : 'Contact us'}
+        eyebrow={hasQuoteForm ? 'Product Enquiry' : 'Reach us'}
+        title={isEnquiry ? 'Business Enquiry' : isQuoteRequest ? 'Request a Quote' : 'Contact us'}
+        text={hasQuoteForm ? 'Tell us about your product or project, and our team will get back to you.' : 'Questions about a product, a model or a repair job? Call, email or send us a message.'}
+        rightContent={hasQuoteForm ? <EnquiryForm /> : null}
         className="phero-contact"
       />
 
-      {!isEnquiry && (
+      {!hasQuoteForm && (
         <section className="sec contact-details-section">
           <div className="wrap contact contact-info-only">
             <div className="contact-cards">
@@ -76,7 +78,7 @@ export default function Contact() {
           </div>
         </section>
       )}
-      {!isEnquiry && <LocationSection />}
+      {!hasQuoteForm && <LocationSection />}
     </>
   )
 }

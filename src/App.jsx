@@ -34,6 +34,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/enquiry" element={<Contact />} />
+          <Route path="/request-a-quote" element={<Contact />} />
           <Route path="/media" element={<Media />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
           {/* Pages not designed yet: products, downloads, blog, etc. */}
