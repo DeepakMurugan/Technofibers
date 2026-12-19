@@ -92,6 +92,11 @@ export default function Header() {
                         aria-haspopup="true"
                         aria-expanded={sub === item.label}
                         aria-controls={`nav-sub-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                        onMouseEnter={() => {
+                          if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+                          dismissedBounds.current = null
+                          setDismissedSub(null)
+                        }}
                         onClick={(event) => {
                           if (sub === item.label) {
                             setSub(null)
