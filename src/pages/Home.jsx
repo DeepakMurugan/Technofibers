@@ -57,10 +57,24 @@ const MATERIALS = [
 
 const PRODUCT_IMAGES = {
   'frp-sand-filter-tanks': filter,
-  'frp-skylight-dome': pyramid,
   'frp-skylight-pyramid': range,
+  'frp-skylight-dome': pyramid,
   'frp-customized-manufacturer': filterRange,
 }
+
+const HOME_PRODUCT_ORDER = [
+  'frp-sand-filter-tanks',
+  'frp-skylight-pyramid',
+    'frp-louvers',
+
+  'frp-skylight-dome',
+  // 'frp-louvers',
+  'frp-customized-manufacturer',
+]
+
+const HOME_PRODUCTS = HOME_PRODUCT_ORDER
+  .map((slug) => PRODUCTS.find((product) => product.slug === slug))
+  .filter(Boolean)
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0)
@@ -256,7 +270,7 @@ export default function Home() {
             <p>Lightweight, durable and corrosion-resistant FRP solutions, built to international standards. </p>
           </Reveal>
           <div className="pgrid">
-            {PRODUCTS.slice(0, 5).map((p, k) => (
+            {HOME_PRODUCTS.map((p, k) => (
               <Reveal as="article" className={`pcard card ${k === 0 ? 'feat' : ''}`} key={p.slug} delay={k * 80}>
                 <Link to={`/products/${p.slug}`} className="pcard-link">
                   <div className="pcard-media">
