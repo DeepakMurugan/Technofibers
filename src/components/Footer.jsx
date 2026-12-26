@@ -43,7 +43,20 @@ export default function Footer() {
       </div>
       <div className="wrap ftr-bar">
         <span>© {new Date().getFullYear()} Technofibers. All rights reserved.</span>
-        <span>{CONTACT.web}</span>
+        <div className="ftr-bar-meta">
+          {/* <span>{CONTACT.web}</span> */}
+          <span className="ftr-credit">
+            Designed and Developed by{' '}
+            <a
+              href="https://dtechgrow.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Visit DTECH GROW"
+            >
+              DTECH GROW
+            </a>
+          </span>
+        </div>
       </div>
     </footer>
   )
