@@ -20,7 +20,7 @@ const PROFILE = [
 
 const LEADERSHIP = [
   { name: 'ANBAZHAGAN A', role: 'Founder ', image: teamFounder },
-    { name: 'PUNITHAVATHI', role: 'Admin Head', image: teamAdmin },
+    { name: 'PUNITHAVATHI A', role: 'Admin Head', image: teamAdmin },
 
   { name: 'JAGANNATH A', role: 'Operation Manager', image: teamManager },
 ]
