@@ -1,21 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import PageHero from '../components/PageHero.jsx'
 import filterTank from '../assets/filter.webp'
-import filterLineup from '../assets/about.png'
 import filterWorkshop from '../assets/herotank.png'
-import filterHero from '../assets/tankhero.jpeg'
-import filterRange from '../assets/range.webp'
-import filterCutaway from '../assets/cutaway.webp'
-import filterBase from '../assets/zoom-base.webp'
-import filterCover from '../assets/zoom-cover.webp'
-import filterManual from '../assets/zoom-manuel.webp'
-import filterPipes from '../assets/zoom-pipes.webp'
-import filterValve from '../assets/zoom-valve.webp'
 import filterTankOne from '../assets/ta1.jpeg'
 import filterTankTwo from '../assets/ta2.jpeg'
 import filterTankThree from '../assets/ta3.jpeg'
 import pyramidCutaway from '../assets/d1.png'
-import pyramidInterior from '../assets/d2.png'
 import domeProduct from '../assets/do1.png'
 import domeInstall from '../assets/do2.png'
 import domeProject from '../assets/do3.JPG'
@@ -28,7 +18,6 @@ import louverTwo from '../assets/lt2.jpg'
 import louverThree from '../assets/lt3.jpg'
 import louverFour from '../assets/lt4.png'
 import louverFive from '../assets/lt5.png'
-import pyramidView from '../assets/pyramid.jpeg'
 import domeCircularInterior from '../assets/py1.jpeg'
 import domeCircularCeiling from '../assets/py2.jpeg'
 import domeCircularRoof from '../assets/py3.jpeg'
@@ -149,21 +138,16 @@ export default function Media() {
   const lightboxOpen = lightboxIndex !== null
   const visibleItems = activeCategory === 'All'
     ? GALLERY_ITEMS
-<<<<<<< HEAD
     : GALLERY_ITEMS.filter((item, index, items) => (
       item.categories.includes(activeCategory)
       && items.findIndex((candidate) => candidate.src === item.src && candidate.categories.includes(activeCategory)) === index
     ))
-=======
-    : GALLERY_ITEMS.filter((item) => item.categories.includes(activeCategory))
->>>>>>> 425be608c9326a1d359aa3fb24edc688cbb2bb45
 
   useEffect(() => {
     trackRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
   }, [activeCategory])
 
   useEffect(() => {
-<<<<<<< HEAD
     const track = trackRef.current
     if (!track || lightboxOpen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
@@ -183,8 +167,6 @@ export default function Media() {
   }, [activeCategory, lightboxOpen, visibleItems.length])
 
   useEffect(() => {
-=======
->>>>>>> 425be608c9326a1d359aa3fb24edc688cbb2bb45
     if (!lightboxOpen) return undefined
 
     const previousOverflow = document.body.style.overflow
