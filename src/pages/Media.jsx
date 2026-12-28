@@ -149,16 +149,21 @@ export default function Media() {
   const lightboxOpen = lightboxIndex !== null
   const visibleItems = activeCategory === 'All'
     ? GALLERY_ITEMS
+<<<<<<< HEAD
     : GALLERY_ITEMS.filter((item, index, items) => (
       item.categories.includes(activeCategory)
       && items.findIndex((candidate) => candidate.src === item.src && candidate.categories.includes(activeCategory)) === index
     ))
+=======
+    : GALLERY_ITEMS.filter((item) => item.categories.includes(activeCategory))
+>>>>>>> 425be608c9326a1d359aa3fb24edc688cbb2bb45
 
   useEffect(() => {
     trackRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
   }, [activeCategory])
 
   useEffect(() => {
+<<<<<<< HEAD
     const track = trackRef.current
     if (!track || lightboxOpen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
 
@@ -178,6 +183,8 @@ export default function Media() {
   }, [activeCategory, lightboxOpen, visibleItems.length])
 
   useEffect(() => {
+=======
+>>>>>>> 425be608c9326a1d359aa3fb24edc688cbb2bb45
     if (!lightboxOpen) return undefined
 
     const previousOverflow = document.body.style.overflow
