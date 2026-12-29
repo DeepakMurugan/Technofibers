@@ -139,24 +139,6 @@ export default function ProductDetail() {
   const product = PRODUCTS.find((item) => item.slug === slug)
   const details = slug ? PRODUCT_PAGE_DETAILS[slug] : undefined
 
-  useEffect(() => {
-    if (!details?.metaTitle && !details?.metaDescription) return undefined
-
-    const previousTitle = document.title
-    const description = document.querySelector('meta[name="description"]')
-    const previousDescription = description?.getAttribute('content')
-
-    if (details.metaTitle) document.title = details.metaTitle
-    if (details.metaDescription && description) description.setAttribute('content', details.metaDescription)
-
-    return () => {
-      document.title = previousTitle
-      if (description && previousDescription !== null && previousDescription !== undefined) {
-        description.setAttribute('content', previousDescription)
-      }
-    }
-  }, [details])
-
   if (!product || !details) return <ComingSoon />
 
   const overviewImages = details.overviewImages || (details.image ? [{ src: details.image, alt: details.imageAlt }] : [])

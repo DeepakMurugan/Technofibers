@@ -1,49 +1,37 @@
 import { useEffect, useRef, useState } from 'react'
 import PageHero from '../components/PageHero.jsx'
-import filterTank from '../assets/filter.webp'
-import filterWorkshop from '../assets/herotank.png'
-import filterTankOne from '../assets/ta1.jpeg'
-import filterTankTwo from '../assets/ta2.jpeg'
-import filterTankThree from '../assets/ta3.jpeg'
-import pyramidCutaway from '../assets/d1.png'
-import domeProduct from '../assets/do1.png'
-import domeInstall from '../assets/do2.png'
-import domeProject from '../assets/do3.JPG'
-import domeInteriorDetail from '../assets/do4.png'
-import domeAltView from '../assets/do5.jpeg'
-import domeProjectView from '../assets/doms.jpeg'
-import louverCutaway from '../assets/lo.png'
-import louverOne from '../assets/lt1.jpg'
-import louverTwo from '../assets/lt2.jpg'
-import louverThree from '../assets/lt3.jpg'
-import louverFour from '../assets/lt4.png'
-import louverFive from '../assets/lt5.png'
-import domeCircularInterior from '../assets/py1.jpeg'
-import domeCircularCeiling from '../assets/py2.jpeg'
-import domeCircularRoof from '../assets/py3.jpeg'
-import pyramidOne from '../assets/pyr1.png'
-import pyramidThree from '../assets/pyr3.jpg'
-import pyramidFour from '../assets/pyr4.jpg'
-import pyramidFive from '../assets/pyr5.jpg'
-import pyramidSix from '../assets/pyr6.png'
-import workshopOne from '../assets/ab.jpeg'
-import workshopTwo from '../assets/abb.jpeg'
+import pyramidInstallOne from '../assets/media/p1.jpg'
+import pyramidInstallTwo from '../assets/media/p2.jpg'
+import pyramidInstallThree from '../assets/media/p3.jpg'
+import pyramidRooftop from '../assets/media/p4.jpg'
+import pyramidCeiling from '../assets/media/pyr3.jpg'
+import pyramidInteriorOne from '../assets/media/pyr4.jpg'
+import pyramidInteriorTwo from '../assets/media/pyr5.jpg'
 import exportWorkshop from '../assets/media/pe1.jpg'
 import exportLoading from '../assets/media/pe2.jpg'
 import exportTruck from '../assets/media/pe3.jpg'
 import packagingCraneLoading from '../assets/media/pk1.jpeg'
 import packagingCraneTransfer from '../assets/media/pk2.jpeg'
-import packagingTankDispatch from '../assets/media/pk3.jpeg'
-import pyramidInstall from '../assets/media/p1.jpg'
-import pyramidBuild from '../assets/media/p2.jpg'
-import pyramidProject from '../assets/media/p3.jpg'
+import pyramidWorkshop from '../assets/media/pk3.jpeg'
 import louverBuilding from '../assets/media/l1.jpg'
 import louverHouse from '../assets/media/l2.jpg'
 import louverApartment from '../assets/media/l3.jpg'
-import domeInterior from '../assets/media/d1.jpg'
-import domeHallway from '../assets/media/d2.jpeg'
-import domeStairwell from '../assets/media/d3.jpeg'
+import louverManufacture from '../assets/media/lt1.jpg'
+import louverInterior from '../assets/media/lt2.jpg'
+import domeProduct from '../assets/media/do1.png'
+import domeRooftop from '../assets/media/do2.png'
+import domeInterior from '../assets/media/do3.JPG'
+import domeTerrace from '../assets/media/do4.png'
+import domeHallway from '../assets/media/do5.jpeg'
 import domeWorkshop from '../assets/media/d4.jpg'
+import domeStairwell from '../assets/media/d3.jpeg'
+import domeCloseup from '../assets/media/doms.jpeg'
+import filterTankOrange from '../assets/media/ta1.jpeg'
+import filterTankCream from '../assets/media/ta2.jpeg'
+import filterTankValve from '../assets/media/ta3.jpeg'
+import filterTankProduct from '../assets/media/filter.webp'
+import filterTankRange from '../assets/media/range.webp'
+import filterTankWorkshop from '../assets/abb.jpeg'
 
 const customizedManufactureImages = Object.entries(import.meta.glob(
   [
@@ -70,101 +58,66 @@ const CATEGORIES = [
 ]
 
 const GALLERY_ITEMS = [
-  { src: filterTank, alt: 'FRP sand filter tank', categories: ['Sand filter tanks'] },
-  // { src: filterLineup, alt: 'FRP sand filter tanks in multiple sizes', categories: ['Sand filter tanks'] },
-  { src: filterWorkshop, alt: 'FRP sand filter tanks in multiple sizes', categories: ['Sand filter tanks'] },
-  // { src: filterHero, alt: 'FRP sand filter tank installation', categories: ['Sand filter tanks'] },
-  // { src: filterRange, alt: 'Range of FRP sand filter tanks', categories: ['Sand filter tanks'] },
-  // { src: filterCutaway, alt: 'Cutaway view of an FRP sand filtration tank', categories: ['Sand filter tanks'] },
-  // { src: filterBase, alt: 'Base detail of an FRP sand filter tank', categories: ['Sand filter tanks'] },
-  // { src: filterCover, alt: 'Top cover detail of an FRP sand filter tank', categories: ['Sand filter tanks'] },
-  // { src: filterManual, alt: 'Manual valve on an FRP sand filter tank', categories: ['Sand filter tanks'] },
-  // { src: filterPipes, alt: 'Piping connections for an FRP sand filter tank', categories: ['Sand filter tanks'] },
-  // { src: filterValve, alt: 'Multiport valve on an FRP sand filter tank', categories: ['Sand filter tanks'] },
-  { src: filterTankOne, alt: 'FRP sand filter tank with top-mounted valve', categories: ['Sand filter tanks'] },
-  { src: filterTankTwo, alt: 'Close view of an FRP sand filter tank access cover', categories: ['Sand filter tanks'] },
-  { src: filterTankThree, alt: 'FRP sand filter tank and valve assembly', categories: ['Sand filter tanks'] },
-  { src: exportWorkshop, alt: 'Packaged FRP tanks prepared for shipment', categories: ['Sand filter tanks', 'Packaging & Exports'] },
-  { src: exportLoading, alt: 'FRP tanks being loaded for delivery', categories: ['Sand filter tanks', 'Packaging & Exports'] },
-  { src: exportTruck, alt: 'FRP tanks secured on a delivery truck', categories: ['Sand filter tanks', 'Packaging & Exports'] },
-  { src: pyramidCutaway, alt: 'Architectural cutaway with a skylight pyramid', categories: ['FRP Skylight Pyramid'] },
-  // { src: pyramidInterior, alt: 'Interior cutaway with a square skylight pyramid', categories: ['FRP Skylight Pyramid'] },
-  // { src: pyramidView, alt: 'FRP skylight pyramid bringing daylight into a home', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidOne, alt: 'FRP skylight installation above a staircase', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidThree, alt: 'FRP skylight pyramid installed on a rooftop', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidFour, alt: 'FRP skylight pyramid above an interior', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidFive, alt: 'Translucent FRP pyramid skylight', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidSix, alt: 'Completed rooftop FRP skylight installation', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidInstall, alt: 'FRP skylight pyramid installation in progress', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidBuild, alt: 'Large FRP skylight pyramid on a rooftop', categories: ['FRP Skylight Pyramid'] },
-  { src: pyramidProject, alt: 'Completed rooftop FRP skylight pyramid', categories: ['FRP Skylight Pyramid'] },
-  { src: domeCircularInterior, alt: 'Circular FRP skylight illuminating an interior', categories: ['FRP Skylight Dome'] },
-  { src: domeCircularCeiling, alt: 'Circular FRP skylight fitted into a ceiling', categories: ['FRP Skylight Dome'] },
-  { src: domeCircularRoof, alt: 'Circular FRP skylight installed on a rooftop', categories: ['FRP Skylight Dome'] },
-  { src: domeProduct, alt: 'Translucent FRP skylight dome product', categories: ['FRP Skylight Dome'] },
-  { src: domeInstall, alt: 'FRP skylight dome installed on a rooftop', categories: ['FRP Skylight Dome'] },
-  { src: domeProject, alt: 'Completed FRP skylight dome project', categories: ['FRP Skylight Dome'] },
-  { src: domeInteriorDetail, alt: 'Natural light through an FRP skylight dome', categories: ['FRP Skylight Dome'] },
-  { src: domeAltView, alt: 'FRP skylight dome in a commercial interior', categories: ['FRP Skylight Dome'] },
-  { src: domeProjectView, alt: 'Installed FRP skylight dome project', categories: ['FRP Skylight Dome'] },
-  { src: domeInterior, alt: 'View through an installed circular FRP skylight dome', categories: ['FRP Skylight Dome'] },
+  { src: filterTankOrange, alt: 'Orange FRP sand filter tank', categories: ['Sand filter tanks'] },
+  { src: filterTankCream, alt: 'Cream FRP sand filter tank with filtration fittings', categories: ['Sand filter tanks'] },
+  { src: filterTankValve, alt: 'FRP sand filter tank with valve assembly', categories: ['Sand filter tanks'] },
+  { src: filterTankProduct, alt: 'Blue FRP sand filter tank with pressure gauge and valve', categories: ['Sand filter tanks'] },
+  { src: filterTankRange, alt: 'Range of FRP sand filter tanks in multiple sizes', categories: ['Sand filter tanks'] },
+  { src: filterTankWorkshop, alt: 'FRP sand filter tank being finished in the workshop', categories: ['Sand filter tanks'] },
+  { src: pyramidInstallOne, alt: 'FRP pyramid skylight installation on a rooftop', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidInstallTwo, alt: 'Rooftop installation of a large FRP pyramid skylight', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidInstallThree, alt: 'FRP pyramid skylight being installed by workers', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidRooftop, alt: 'Completed rooftop FRP skylight structure', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidCeiling, alt: 'Interior view of a pyramid-shaped skylight', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidInteriorOne, alt: 'Room illuminated by a pyramid-shaped skylight', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidInteriorTwo, alt: 'Interior space with an FRP pyramid skylight', categories: ['FRP Skylight Pyramid'] },
+  { src: pyramidWorkshop, alt: 'FRP pyramid skylight structure in the workshop', categories: ['FRP Skylight Pyramid'] },
+  { src: domeProduct, alt: 'Low-profile circular FRP skylight dome product', categories: ['FRP Skylight Dome'] },
+  { src: domeRooftop, alt: 'Circular FRP skylight dome installed on a rooftop', categories: ['FRP Skylight Dome'] },
+  { src: domeInterior, alt: 'Circular FRP skylight dome in an interior ceiling', categories: ['FRP Skylight Dome'] },
+  { src: domeTerrace, alt: 'Circular FRP skylight dome on a terrace roof', categories: ['FRP Skylight Dome'] },
   { src: domeHallway, alt: 'Circular FRP skylight dome above an interior hallway', categories: ['FRP Skylight Dome'] },
   { src: domeStairwell, alt: 'Circular skylight dome above a stairwell', categories: ['FRP Skylight Dome'] },
-  { src: domeWorkshop, alt: 'Circular FRP skylight dome component in the workshop', categories: ['FRP Skylight Dome', ] },
-  { src: louverCutaway, alt: 'Architectural cutaway showing FRP louvers', categories: ['FRP Louvers'] },
-  { src: louverOne, alt: 'FRP louver profiles being prepared in the workshop', categories: ['FRP Louvers', 'Customized Manufacture'] },
-  { src: louverTwo, alt: 'Interior with a wide FRP louver installation', categories: ['FRP Louvers'] },
-  { src: louverThree, alt: 'Building facade fitted with FRP louvers', categories: ['FRP Louvers'] },
-  { src: louverFour, alt: 'Residential building with horizontal FRP louvers', categories: ['FRP Louvers'] },
-  { src: louverFive, alt: 'Residential windows fitted with FRP louvers', categories: ['FRP Louvers'] },
+  { src: domeWorkshop, alt: 'Circular FRP skylight dome component in the workshop', categories: ['FRP Skylight Dome'] },
+  { src: domeCloseup, alt: 'Close view of a circular FRP skylight dome', categories: ['FRP Skylight Dome'] },
   { src: louverBuilding, alt: 'Modern building with horizontal FRP louvers', categories: ['FRP Louvers'] },
   { src: louverHouse, alt: 'House exterior with vertical FRP louvers', categories: ['FRP Louvers'] },
   { src: louverApartment, alt: 'Apartment facade with FRP louvers', categories: ['FRP Louvers'] },
-  // { src: customCanopy, alt: 'Custom-built outdoor FRP canopy structure', categories: ['Customized Manufacture'] },
-  { src: workshopOne, alt: 'FRP tank finishing work in the workshop', categories: ['Sand filter tanks', ] },
-  { src: workshopTwo, alt: 'FRP tank manufacturing in the workshop', categories: ['Sand filter tanks', ] },
+  { src: louverManufacture, alt: 'FRP louvers being manufactured', categories: ['FRP Louvers'] },
+  { src: louverInterior, alt: 'Interior space with installed FRP louvers', categories: ['FRP Louvers'] },
+  { src: exportWorkshop, alt: 'FRP tanks prepared for shipment', categories: ['Packaging & Exports'] },
+  { src: exportLoading, alt: 'FRP tanks being loaded for delivery', categories: ['Packaging & Exports'] },
+  { src: exportTruck, alt: 'FRP tanks secured on a delivery truck', categories: ['Packaging & Exports'] },
   { src: packagingCraneLoading, alt: 'FRP structure loaded onto a truck for shipment', categories: ['Packaging & Exports'] },
   { src: packagingCraneTransfer, alt: 'FRP structure lifted by crane for transport', categories: ['Packaging & Exports'] },
-  { src: packagingTankDispatch, alt: 'FRP tanks staged for dispatch', categories: ['Packaging & Exports'] },
   ...customizedManufactureImages,
 ]
 
 export default function Media() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [lightboxIndex, setLightboxIndex] = useState(null)
-  const trackRef = useRef(null)
   const closeButtonRef = useRef(null)
   const lastTriggerRef = useRef(null)
   const lightboxOpen = lightboxIndex !== null
-  const visibleItems = activeCategory === 'All'
+  const categoryItems = activeCategory === 'All'
     ? GALLERY_ITEMS
-    : GALLERY_ITEMS.filter((item, index, items) => (
-      item.categories.includes(activeCategory)
-      && items.findIndex((candidate) => candidate.src === item.src && candidate.categories.includes(activeCategory)) === index
-    ))
-
-  useEffect(() => {
-    trackRef.current?.scrollTo({ left: 0, behavior: 'smooth' })
-  }, [activeCategory])
-
-  useEffect(() => {
-    const track = trackRef.current
-    if (!track || lightboxOpen || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    const interval = window.setInterval(() => {
-      if (document.hidden) return
-
-      const maxScroll = track.scrollWidth - track.clientWidth
-      if (maxScroll <= 0) return
-
-      track.scrollTo({
-        left: track.scrollLeft >= maxScroll - 8 ? 0 : track.scrollLeft + track.clientWidth,
-        behavior: 'smooth',
-      })
-    }, 5000)
-
-    return () => window.clearInterval(interval)
-  }, [activeCategory, lightboxOpen, visibleItems.length])
+    : GALLERY_ITEMS.filter((item) => item.categories.includes(activeCategory))
+  const visibleItems = categoryItems.filter((item, index, items) => (
+    items.findIndex((candidate) => candidate.src === item.src) === index
+  ))
+  const useMarquee = visibleItems.length >= 10
+  const marqueeRows = [
+    visibleItems.filter((_, index) => index % 2 === 0),
+    visibleItems.filter((_, index) => index % 2 === 1),
+  ].map((rowItems) => {
+    const repeatCount = useMarquee
+      ? Math.max(1, Math.ceil(1300 / (Math.max(1, rowItems.length) * 190)))
+      : 1
+    return {
+      items: rowItems,
+      loopItems: Array.from({ length: repeatCount }, () => rowItems).flat(),
+    }
+  })
 
   useEffect(() => {
     if (!lightboxOpen) return undefined
@@ -192,18 +145,6 @@ export default function Media() {
       window.removeEventListener('keydown', handleKeyDown)
     }
   }, [lightboxOpen, visibleItems.length])
-
-  const scrollByCard = (direction) => {
-    const track = trackRef.current
-    const card = track?.querySelector('.media-gallery-card')
-    if (!track || !card) return
-
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0
-    track.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + gap),
-      behavior: 'smooth',
-    })
-  }
 
   const closeLightbox = () => {
     setLightboxIndex(null)
@@ -238,49 +179,53 @@ export default function Media() {
           </div>
           {visibleItems.length > 0 ? (
             <div className="media-gallery-carousel">
-              <div className="media-gallery-carousel-controls">
-                <button
-                  className="media-gallery-carousel-control"
-                  type="button"
-                  aria-label="Previous gallery images"
-                  onClick={() => scrollByCard(-1)}
+              {marqueeRows.map(({ items, loopItems }, rowIndex) => items.length > 0 && (
+                <div
+                  className={`media-gallery-row${rowIndex === 1 ? ' media-gallery-row--reverse' : ''}${useMarquee ? '' : ' media-gallery-row--static'}`}
+                  key={rowIndex}
+                  role="group"
+                  aria-label={`Gallery row ${rowIndex + 1}`}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-                </button>
-                <button
-                  className="media-gallery-carousel-control"
-                  type="button"
-                  aria-label="Next gallery images"
-                  onClick={() => scrollByCard(1)}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-                </button>
-              </div>
-              <ul
-                className="media-gallery-grid"
-                ref={trackRef}
-                tabIndex={0}
-                aria-label={`${activeCategory} gallery images`}
-              >
-                {visibleItems.map((item, index) => (
-                  <li className="media-gallery-card" key={`${item.categories.join('-')}-${item.src}`}>
-                    <button
-                      className="media-gallery-image-button"
-                      type="button"
-                      aria-label={`Open image ${index + 1}: ${item.alt}`}
-                      onClick={(event) => {
-                        lastTriggerRef.current = event.currentTarget
-                        setLightboxIndex(index)
-                      }}
-                    >
-                      <img src={item.src} alt={item.alt} loading="lazy" />
-                      <span className="media-gallery-zoom" aria-hidden="true">
-                        <svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 4.12 11.53L20 20.9M15 10.5h-9m4.5-4.5v9" /></svg>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+                  <div className="media-gallery-track">
+                    {(useMarquee ? [false, true] : [false]).map((isClone) => (
+                      <ul
+                        className="media-gallery-group"
+                        key={String(isClone)}
+                        aria-label={isClone ? undefined : `${activeCategory} gallery images`}
+                        aria-hidden={isClone || undefined}
+                      >
+                        {loopItems.map(({ src, alt }, loopIndex) => {
+                          const itemIndex = visibleItems.findIndex((item) => item.src === src)
+                          const isRepeatedItem = loopIndex >= items.length
+                          return (
+                            <li
+                              className={`media-gallery-card${isRepeatedItem ? ' media-gallery-card--repeat' : ''}`}
+                              key={`${src}-${isClone ? 'clone' : 'original'}-${loopIndex}`}
+                              aria-hidden={isRepeatedItem || isClone || undefined}
+                            >
+                              <button
+                                className="media-gallery-image-button"
+                                type="button"
+                                tabIndex={isClone || isRepeatedItem ? -1 : undefined}
+                                aria-label={`Open image ${itemIndex + 1}: ${alt}`}
+                                onClick={(event) => {
+                                  lastTriggerRef.current = event.currentTarget
+                                  setLightboxIndex(itemIndex)
+                                }}
+                              >
+                                <img src={src} alt={isClone || isRepeatedItem ? '' : alt} loading="lazy" />
+                                <span className="media-gallery-zoom" aria-hidden="true">
+                                  <svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 0 4.12 11.53L20 20.9M15 10.5h-9m4.5-4.5v9" /></svg>
+                                </span>
+                              </button>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
           ) : (
             <p className="media-gallery-empty" role="status">

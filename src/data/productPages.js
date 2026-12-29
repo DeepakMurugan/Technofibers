@@ -172,8 +172,6 @@ export const PRODUCT_PAGE_DETAILS = {
       { parameter: 'Country of Origin', details: 'India' },
       { parameter: 'Supply', details: 'Domestic & International' },
     ],
-    metaTitle: 'FRP Louvers Manufacturer in India | TechnoFibers',
-    metaDescription: 'Explore FRP louvers for natural ventilation, sunlight control and privacy in residential and commercial buildings. Horizontal and vertical designs.',
   },
   'frp-skylight-pyramid': {
     eyebrow: 'ARCHITECTURAL DAYLIGHTING SOLUTIONS',
