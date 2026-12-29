@@ -123,9 +123,8 @@ function ProductApplicationsCarousel({ applications }) {
         aria-label="Product application images"
       >
         {applications.map((application) => (
-          <li className="card product-application" key={application.title}>
+          <li className="product-application" key={application.title}>
             <img src={application.src} alt={application.alt} loading="lazy" />
-            <strong>{application.title}</strong>
           </li>
         ))}
       </ul>

@@ -281,9 +281,8 @@ button{font:inherit;cursor:pointer;text-transform:uppercase}
 .product-application-control:focus-visible,.product-application-grid:focus-visible{outline:3px solid var(--blue2);outline-offset:3px}
 .product-application-control svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .product-application-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.product-application{display:flex;min-width:0;flex-direction:column;gap:12px;overflow:hidden;padding:12px;border-radius:16px}
+.product-application{min-width:0;overflow:hidden;padding:0}
 .product-application img{display:block;width:100%;aspect-ratio:1.35;object-fit:cover;border-radius:12px}
-.product-application strong{padding:0 2px;color:var(--navy);font-size:.98rem}
 .product-detail-cta{margin-top:0}
 .product-detail-cta-copy{flex:1 1 540px;min-width:0}
 .product-detail-cta h2{margin-bottom:10px;font-size:clamp(1.7rem,3vw,2.8rem)}

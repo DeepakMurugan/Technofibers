@@ -27,6 +27,10 @@ import py6 from '../assets/pyr6.png'
 import ta1 from '../assets/ta1.jpeg'
 import ta2 from '../assets/ta2.jpeg'
 import ta3 from '../assets/ta3.jpeg'
+import customManufacturingHero from '../assets/golds.png'
+import customManufacturingPrototype from '../assets/media/cu (8).jpg'
+import customManufacturingArchitecture from '../assets/media/cu (5).jpg'
+import customManufacturingFacade from '../assets/media/cu (22).jpg'
 
 
 
@@ -171,6 +175,26 @@ export const PRODUCT_PAGE_DETAILS = {
       { parameter: 'Building Type', details: 'Residential & Commercial' },
       { parameter: 'Country of Origin', details: 'India' },
       { parameter: 'Supply', details: 'Domestic & International' },
+    ],
+  },
+  'frp-customized-manufacturer': {
+    eyebrow: 'CUSTOM FRP MANUFACTURING',
+    title: 'Customised FRP Manufacturing Solutions',
+    lead: 'Transforming your designs and requirements into functional, durable fibreglass products.',
+    quoteLabel: 'Contact us',
+    ctaTo: '/contact',
+    image: customManufacturingHero,
+    imageAlt: 'Gold-domed architectural building viewed from ground level',
+    overviewImages: [
+      { src: customManufacturingPrototype, alt: 'Custom FRP product prototype' },
+      { src: customManufacturingArchitecture, alt: 'Custom FRP architectural canopy' },
+      { src: customManufacturingFacade, alt: 'Custom FRP architectural facade installation' },
+    ],
+    overviewHeading: 'Custom FRP Manufacturing',
+    overview: [
+      'Every project comes with unique design, dimensional and functional requirements. Standard products may not always provide the right solution.',
+      'TechnoFibers specialises in custom FRP manufacturing, developing fibreglass products based on customer specifications, drawings and application requirements.',
+      'From architectural elements to industrial components, our manufacturing capabilities accommodate different shapes, sizes and product configurations. We deliver practical, durable FRP solutions tailored to your specific requirements.',
     ],
   },
   'frp-skylight-pyramid': {
