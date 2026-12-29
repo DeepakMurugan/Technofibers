@@ -4,6 +4,7 @@ import { Arrow, FeatureIcon } from '../components/Icons.jsx'
 import ComingSoon from './ComingSoon.jsx'
 import { CONTACT, PRODUCTS } from '../data/site.js'
 import { PRODUCT_PAGE_DETAILS } from '../data/productPages.js'
+import customizedManufactureImages from '../data/customizedManufactureImages.js'
 
 function ProductImageCarousel({ images, label }) {
   const [activeIndex, setActiveIndex] = useState(0)
@@ -132,6 +133,50 @@ function ProductApplicationsCarousel({ applications }) {
   )
 }
 
+function CustomManufactureGallery() {
+  const rows = [
+    customizedManufactureImages.filter((_, index) => index % 2 === 0),
+    customizedManufactureImages.filter((_, index) => index % 2 === 1),
+  ]
+
+  return (
+    <section className="sec custom-manufacture-products" aria-labelledby="custom-manufacture-products-heading">
+      <div className="wrap">
+        <div className="sec-head">
+          <h2 id="custom-manufacture-products-heading">Our Customised FRP Products</h2>
+        </div>
+        <div className="custom-manufacture-marquee">
+          {rows.map((row, rowIndex) => (
+            <div
+              className={`custom-manufacture-marquee-row${rowIndex === 1 ? ' custom-manufacture-marquee-row--reverse' : ''}`}
+              key={rowIndex}
+              role="group"
+              aria-label={`Custom FRP products row ${rowIndex + 1}`}
+              tabIndex={0}
+            >
+              <div className="custom-manufacture-marquee-track">
+                {[false, true].map((isClone) => (
+                  <ul
+                    className="custom-manufacture-marquee-group"
+                    key={String(isClone)}
+                    aria-hidden={isClone || undefined}
+                  >
+                    {row.map(({ src, alt }) => (
+                      <li className="custom-manufacture-marquee-card" key={`${src}-${isClone ? 'clone' : 'original'}`}>
+                        <img src={src} alt={isClone ? '' : alt} loading="lazy" />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function ProductDetail() {
   const { slug } = useParams()
   const [heightUnit, setHeightUnit] = useState('cm')
@@ -195,6 +240,8 @@ export default function ProductDetail() {
           </div>
         </section>
       )}
+
+      {details.showCustomManufactureGallery && <CustomManufactureGallery />}
 
       {details.features && (
         <section

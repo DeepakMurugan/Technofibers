@@ -28,9 +28,9 @@ import ta1 from '../assets/ta1.jpeg'
 import ta2 from '../assets/ta2.jpeg'
 import ta3 from '../assets/ta3.jpeg'
 import customManufacturingHero from '../assets/golds.png'
-import customManufacturingPrototype from '../assets/media/cu (8).jpg'
+import customManufacturingPrototype from '../assets/media/cu (7).jpg'
 import customManufacturingArchitecture from '../assets/media/cu (5).jpg'
-import customManufacturingFacade from '../assets/media/cu (22).jpg'
+import customManufacturingFacade from '../assets/media/cu (20).jpg'
 
 
 
@@ -190,12 +190,13 @@ export const PRODUCT_PAGE_DETAILS = {
       { src: customManufacturingArchitecture, alt: 'Custom FRP architectural canopy' },
       { src: customManufacturingFacade, alt: 'Custom FRP architectural facade installation' },
     ],
-    overviewHeading: 'Custom FRP Manufacturing',
+    overviewHeading: 'Looking for Custom-Made Fibreglass Products ?',
     overview: [
       'Every project comes with unique design, dimensional and functional requirements. Standard products may not always provide the right solution.',
       'TechnoFibers specialises in custom FRP manufacturing, developing fibreglass products based on customer specifications, drawings and application requirements.',
       'From architectural elements to industrial components, our manufacturing capabilities accommodate different shapes, sizes and product configurations. We deliver practical, durable FRP solutions tailored to your specific requirements.',
     ],
+    showCustomManufactureGallery: true,
   },
   'frp-skylight-pyramid': {
     eyebrow: 'ARCHITECTURAL DAYLIGHTING SOLUTIONS',

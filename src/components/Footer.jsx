@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { PRODUCTS, CONTACT } from '../data/site.js'
+import { NAV_PRODUCTS, CONTACT } from '../data/site.js'
 import logo from '../assets/technofibers-mark.png'
 
 export default function Footer() {
@@ -20,7 +20,7 @@ export default function Footer() {
         <div>
           <h4>All Products</h4>
           <ul>
-            {PRODUCTS.map((p) => (<li key={p.slug}><Link to={`/products/${p.slug}`}>{p.name}</Link></li>))}
+            {NAV_PRODUCTS.map((p) => (<li key={p.slug}><Link to={`/products/${p.slug}`}>{p.name}</Link></li>))}
           </ul>
         </div>
         <div>
@@ -37,7 +37,7 @@ export default function Footer() {
           <h4>Global Region</h4>
           <ul>
             <li><Link to="/international/italy">Italy</Link></li>
-            <li><Link to="/international">All regions</Link></li>
+            {/* <li><Link to="/international">All regions</Link></li> */}
           </ul>
         </div>
       </div>

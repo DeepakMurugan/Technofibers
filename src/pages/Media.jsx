@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import PageHero from '../components/PageHero.jsx'
+import customizedManufactureImages from '../data/customizedManufactureImages.js'
 import pyramidInstallOne from '../assets/media/p1.jpg'
 import pyramidInstallTwo from '../assets/media/p2.jpg'
 import pyramidInstallThree from '../assets/media/p3.jpg'
@@ -32,20 +33,6 @@ import filterTankValve from '../assets/media/ta3.jpeg'
 import filterTankProduct from '../assets/media/filter.webp'
 import filterTankRange from '../assets/media/range.webp'
 import filterTankWorkshop from '../assets/abb.jpeg'
-
-const customizedManufactureImages = Object.entries(import.meta.glob(
-  [
-    '../assets/media/cu*.jpg',
-    '!../assets/media/cu (6).jpg',
-  ],
-  { eager: true, import: 'default', query: '?url' },
-))
-  .sort(([first], [second]) => first.localeCompare(second, undefined, { numeric: true }))
-  .map(([, src], index) => ({
-    src,
-    alt: `Customized FRP manufacturing project ${index + 1}`,
-    categories: ['Customized Manufacture'],
-  }))
 
 const CATEGORIES = [
   'All',

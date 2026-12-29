@@ -20,7 +20,9 @@ export const PRODUCTS = [
   { slug: 'frp-repair-renovation-work', name: 'FRP Repair & Renovation Work', short: 'Repair and renovation of existing FRP structures.', icon: 'repair' },
 ]
 
-const productMenuItems = PRODUCTS.map((product) => ({
+export const NAV_PRODUCTS = PRODUCTS.filter((product) => product.slug !== 'frp-repair-renovation-work')
+
+const productMenuItems = NAV_PRODUCTS.map((product) => ({
   label: product.name,
   to: `/products/${product.slug}`,
 }))
