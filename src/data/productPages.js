@@ -8,6 +8,8 @@ import domeInstallation from '../assets/do2.png'
 import dome3 from '../assets/do3.JPG'
 import dome4 from '../assets/do4.png'
 import dome5 from '../assets/doms.jpeg'
+import dome6 from '../assets/py1.jpeg'
+
 import louverApplication from '../assets/lo.png'
 import lo1 from '../assets/lt1.jpg'
 import lo2 from '../assets/lt2.jpg'
