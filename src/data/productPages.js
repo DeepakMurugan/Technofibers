@@ -41,6 +41,7 @@ export const PRODUCT_PAGE_DETAILS = {
     title: 'Hand-Laminated FRP Sand Filter Tanks',
     lead: 'Engineered for durability, corrosion resistance and reliable swimming pool filtration.',
     quoteLabel: 'REQUEST A QUOTE',
+    ctaTo: '/enquiry',
     catalogLabel: 'REQUEST CATALOG',
     image: tankhero,
     imageAlt: 'Blue hand-laminated FRP swimming pool sand filter tank',

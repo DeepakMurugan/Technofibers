@@ -126,10 +126,69 @@ function ProductApplicationsCarousel({ applications }) {
         {applications.map((application) => (
           <li className="product-application" key={application.title}>
             <img src={application.src} alt={application.alt} loading="lazy" />
+            <strong>{application.title}</strong>
           </li>
         ))}
       </ul>
     </div>
+  )
+}
+
+function CatalogRequestDialog({ open, onClose, productTitle }) {
+  const dialogRef = useRef(null)
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    if (open && !dialog.open) dialog.showModal()
+    if (!open && dialog.open) dialog.close()
+  }, [open])
+
+  const submitRequest = (event) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const body = [
+      `Name: ${formData.get('name')}`,
+      `Email: ${formData.get('email')}`,
+      `Phone: ${formData.get('phone')}`,
+      `Product: ${productTitle}`,
+      `Message: ${formData.get('message') || 'No additional details'}`,
+    ].join('\n')
+    const subject = encodeURIComponent(`Product catalogue request: ${productTitle}`)
+    window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${encodeURIComponent(body)}`
+  }
+
+  return (
+    <dialog
+      className="catalog-request-dialog"
+      ref={dialogRef}
+      aria-labelledby="catalog-request-title"
+      aria-describedby="catalog-request-description"
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
+      }}
+    >
+      <div className="catalog-request-dialog-content">
+        <button className="catalog-request-dialog-close" type="button" aria-label="Close catalogue request" onClick={onClose}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+        <h2 id="catalog-request-title">Request a product catalogue</h2>
+        <p id="catalog-request-description" className="catalog-request-dialog-intro">
+          Share your details and your email app will open with a catalogue request for {productTitle}.
+        </p>
+        <form className="catalog-request-form" onSubmit={submitRequest}>
+          <div className="fgrid">
+            <label>Full name<input name="name" required autoComplete="name" /></label>
+            <label>Email<input name="email" type="email" required autoComplete="email" /></label>
+            <label className="full">Phone<input name="phone" type="tel" required autoComplete="tel" /></label>
+            <label className="full">Message (optional)<textarea name="message" rows="3" /></label>
+          </div>
+          <button className="btn btn-primary btn-lg" type="submit">Send catalogue request <Arrow /></button>
+        </form>
+      </div>
+    </dialog>
   )
 }
 
@@ -180,13 +239,13 @@ function CustomManufactureGallery() {
 export default function ProductDetail() {
   const { slug } = useParams()
   const [heightUnit, setHeightUnit] = useState('cm')
+  const [catalogDialogOpen, setCatalogDialogOpen] = useState(false)
   const product = PRODUCTS.find((item) => item.slug === slug)
   const details = slug ? PRODUCT_PAGE_DETAILS[slug] : undefined
 
   if (!product || !details) return <ComingSoon />
 
   const overviewImages = details.overviewImages || (details.image ? [{ src: details.image, alt: details.imageAlt }] : [])
-  const catalogHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Product catalogue request: ${details.title}`)}`
 
   return (
     <>
@@ -202,7 +261,11 @@ export default function ProductDetail() {
               <p>{details.lead}</p>
               <div className="product-detail-actions">
                 <Link className="btn btn-primary btn-lg" to={details.ctaTo || '/contact'}>{details.quoteLabel} <Arrow /></Link>
-                {details.catalogRequest && <a className="btn btn-ghost btn-lg" href={catalogHref}>{details.catalogLabel} <Arrow /></a>}
+                {details.catalogRequest && (
+                  <button className="btn btn-ghost btn-lg" type="button" onClick={() => setCatalogDialogOpen(true)}>
+                    {details.catalogLabel} <Arrow />
+                  </button>
+                )}
               </div>
             </div>
             {details.image && (
@@ -219,6 +282,14 @@ export default function ProductDetail() {
           </svg>
         </div>
       </section>
+
+      {details.catalogRequest && (
+        <CatalogRequestDialog
+          open={catalogDialogOpen}
+          onClose={() => setCatalogDialogOpen(false)}
+          productTitle={details.title}
+        />
+      )}
 
       {details.overview && (
         <section className="sec product-overview" aria-labelledby={`product-overview-${slug}`}>

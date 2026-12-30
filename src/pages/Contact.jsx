@@ -45,15 +45,14 @@ function EnquiryForm() {
 export default function Contact() {
   const { pathname } = useLocation()
   const isEnquiry = pathname === '/enquiry'
-  const isQuoteRequest = pathname === '/request-a-quote'
-  const hasQuoteForm = isEnquiry || isQuoteRequest
+  const hasQuoteForm = isEnquiry
 
   return (
     <>
       <PageHero
-        crumb={isEnquiry ? 'Enquiry' : isQuoteRequest ? 'Request A Quote' : 'Contact us'}
+        crumb={isEnquiry ? 'Enquiry' : 'Contact us'}
         eyebrow={hasQuoteForm ? 'Product Enquiry' : 'Reach us'}
-        title={isEnquiry ? 'Business Enquiry' : isQuoteRequest ? 'Request a Quote' : 'Contact us'}
+        title={isEnquiry ? 'Business Enquiry' : 'Contact us'}
         text={hasQuoteForm ? 'Tell us about your product or project, and our team will get back to you.' : 'Questions about a product, a model or a repair job? Call, email or send us a message.'}
         rightContent={hasQuoteForm ? <EnquiryForm /> : <div className="contact-hero-media"><img src={contactImage} alt="Technofibers FRP products ready for delivery" /></div>}
         className="phero-contact"

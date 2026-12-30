@@ -88,7 +88,7 @@ export default function About() {
             <p>Have a project in mind? Request a quote and we will help you pick the right product.</p>
           </Reveal>
           <Reveal className="cta-btns" delay={100}>
-            <Link className="btn btn-white btn-lg" to="/request-a-quote">Request a Quote <Arrow /></Link>
+            <Link className="btn btn-white btn-lg" to="/enquiry">Request a Quote <Arrow /></Link>
             <Link className="btn btn-outline btn-lg" to="/contact">Contact us</Link>
           </Reveal>
         </div>

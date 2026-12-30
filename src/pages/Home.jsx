@@ -162,7 +162,7 @@ export default function Home() {
             </h1>
             <p>Specialising in fibreglass manufacturing and customised FRP solutions for global customers.</p>
             <div className="hero-btns">
-              <Link className="btn btn-primary btn-lg" to="/request-a-quote">Request a Quote <Arrow /></Link>
+              <Link className="btn btn-primary btn-lg" to="/enquiry">Request a Quote <Arrow /></Link>
               <a className="btn btn-ghost btn-lg" href="#products">Explore products</a>
             </div>
           </div>
@@ -225,8 +225,8 @@ export default function Home() {
 
       {/* STATS */}
       <section className="stats wrap">
-        <Reveal className="stat card"><b>25+ </b><span>Experience </span></Reveal>
-                <Reveal className="stat card"><b>200+ </b><span>Projects  </span></Reveal>
+        <Reveal className="stat card"><b>25+ </b><span>Years of Experience </span></Reveal>
+                <Reveal className="stat card"><b>200+ </b><span>Projects Completed </span></Reveal>
         <Reveal className="stat card"><b>50+ </b><span>  products Manufactured </span></Reveal>
         <Reveal className="stat card"><b>25+ </b><span>custom FRP solution </span></Reveal>
 
@@ -325,7 +325,7 @@ export default function Home() {
             <p>Tell us about your project and our team will get back to you.</p>
           </Reveal>
           <Reveal className="cta-btns" delay={100}>
-            <Link className="btn btn-white btn-lg" to="/request-a-quote">Request a Quote</Link>
+            <Link className="btn btn-white btn-lg" to="/enquiry">Request a Quote</Link>
             <a className="btn btn-outline btn-lg" href={`tel:${CONTACT.tel}`}><PhoneIcon /> {CONTACT.phone}</a>
           </Reveal>
         </div>

@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
@@ -55,11 +55,6 @@ const PAGE_METADATA = {
     description: 'Submit your enquiry for FRP sand filter tanks, skylights, louvers and customised fibreglass products. Request quotations or discuss your requirements.',
     canonical: 'https://technofibers.in/enquiry',
   },
-  '/request-a-quote': {
-    title: 'FRP Product & Manufacturing Enquiries | TechnoFibers',
-    description: 'Submit your enquiry for FRP sand filter tanks, skylights, louvers and customised fibreglass products. Request quotations or discuss your requirements.',
-    canonical: 'https://technofibers.in/enquiry',
-  },
 }
 
 function ScrollToTop() {
@@ -96,7 +91,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/enquiry" element={<Contact />} />
-          <Route path="/request-a-quote" element={<Contact />} />
+          <Route path="/request-a-quote" element={<Navigate to="/enquiry" replace />} />
           <Route path="/media" element={<Media />} />
           <Route path="/products/:slug" element={<ProductDetail />} />
           {/* Pages not designed yet: products, downloads, blog, etc. */}

@@ -112,7 +112,10 @@ export default function Header() {
                         <span className="chev" aria-hidden="true"><Chevron /></span>
                       </button>
                     </div>
-                    <ul id={`nav-sub-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`} className="sub">
+                    <ul
+                      id={`nav-sub-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+                      className={`sub${item.label === 'Products' ? ' sub-products' : ''}`}
+                    >
                       {item.children.map((c) => (
                         <li key={c.to}>
                           <NavLink
@@ -147,18 +150,18 @@ export default function Header() {
           </ul>
           <div className="nav-cta-mobile">
             <a className="btn btn-ghost" href={`tel:${CONTACT.tel}`}><PhoneIcon /> Call us</a>
-            <Link className="btn btn-primary" to="/request-a-quote">Request a Quote</Link>
+            <Link className="btn btn-primary" to="/enquiry">Request a Quote</Link>
           </div>
         </nav>
 
         <div className="hdr-cta">
           <a className="btn btn-ghost" href={`tel:${CONTACT.tel}`}><PhoneIcon /> <span>Call us</span></a>
-          <Link className="btn btn-primary" to="/request-a-quote">Request a Quote</Link>
+          <Link className="btn btn-primary" to="/enquiry">Request a Quote</Link>
         </div>
 
         <button
           className={`burger ${open ? 'x' : ''}`}
-          aria-label="Menu"
+          aria-label={open ? 'Close menu' : 'Open menu'}
           aria-controls="primary-navigation"
           aria-expanded={open}
           onClick={() => {
