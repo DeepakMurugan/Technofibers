@@ -246,6 +246,7 @@ export default function ProductDetail() {
   if (!product || !details) return <ComingSoon />
 
   const overviewImages = details.overviewImages || (details.image ? [{ src: details.image, alt: details.imageAlt }] : [])
+  const wideHeroImage = details.heroImageLayout === 'wide'
 
   return (
     <>
@@ -254,7 +255,7 @@ export default function ProductDetail() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link> <span>/</span> <Link to="/#products">Products</Link> <span>/</span> <b>{details.title.replace(/^Hand-Laminated\s+/i, '')}</b>
           </nav>
-          <div className={`product-detail-hero-grid${details.image ? '' : ' no-media'}`}>
+          <div className={`product-detail-hero-grid${details.image ? '' : ' no-media'}${wideHeroImage ? ' product-detail-hero-grid--wide' : ''}`}>
             <div className="product-detail-intro">
               <span className="eyebrow">{details.eyebrow}</span>
               <h1>{details.title}</h1>
@@ -269,7 +270,7 @@ export default function ProductDetail() {
               </div>
             </div>
             {details.image && (
-              <div className="product-detail-hero-media">
+              <div className={`product-detail-hero-media${wideHeroImage ? ' product-detail-hero-media--wide' : ''}`}>
                 <img src={details.image} alt={details.imageAlt || details.title} loading="eager" />
               </div>
             )}

@@ -45,6 +45,7 @@ export const PRODUCT_PAGE_DETAILS = {
     quoteLabel: 'REQUEST A QUOTE',
     ctaTo: '/enquiry',
     catalogLabel: 'REQUEST CATALOG',
+    heroImageLayout: 'wide',
     image: tankhero,
     imageAlt: 'Blue hand-laminated FRP swimming pool sand filter tank',
     overviewImages: [
